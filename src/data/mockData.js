@@ -258,4 +258,14 @@ export const legalDocuments = [
     summary:
       'Phòng 1/X05 là đầu mối tiếp nhận bài dự thi cấp Bộ (trước ngày 30/01/2027), phối hợp tổ chức chấm thi và tổng kết trao giải kỷ niệm 60 năm (28/5/1967 - 28/5/2027).',
   },
+  {
+    id: 'VB-04',
+    code: 'NĐ 42/2022/NĐ-CP & TT 45/2023/TT-BCA',
+    date: '29/09/2023',
+    issuer: 'Chính phủ & Bộ Công an',
+    title: 'Quy định về cung cấp thông tin, dịch vụ công trực tuyến và chuẩn an toàn, hỗ trợ tiếp cận trên cổng thông tin CAND',
+    tags: ['Hỗ trợ tiếp cận', 'An toàn thông tin', 'Chuẩn cổng CAND'],
+    summary:
+      'Yêu cầu cổng/hệ thống thông tin của lực lượng CAND bảo đảm giao diện thân thiện, hỗ trợ tiếp cận (cỡ chữ, tương phản), bảo mật xác thực mạnh và lưu vết minh bạch.',
+  },
 ];

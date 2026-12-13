@@ -75,19 +75,19 @@ export default function AdminView() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Tạo tài khoản mới */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
-        <div className="flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+        <div className="flex items-center gap-2.5">
           <UserPlus className="w-5 h-5 text-[#0F2942]" />
-          <h3 className="text-base font-semibold text-slate-900">
+          <h3 className="text-lg font-bold text-slate-900">
             Cấp tài khoản & Phân quyền Người dùng (Admin)
           </h3>
         </div>
 
-        <form onSubmit={handleAddUser} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+        <form onSubmit={handleAddUser} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               Tên đăng nhập
             </label>
             <input
@@ -95,11 +95,25 @@ export default function AdminView() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="VD: canbo2"
-              className="w-full px-3 py-2 text-sm border border-[#dadce0] rounded-[4px]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#dadce0] rounded-[6px]"
             />
           </div>
-          <div className="lg:col-span-2">
-            <label className="block text-xs font-medium text-slate-600 mb-1">
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              Phân quyền
+            </label>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="w-full px-3.5 py-2.5 text-sm border border-[#dadce0] rounded-[6px] bg-white"
+            >
+              <option value="inspector">Cán bộ thanh tra</option>
+              <option value="leader">Lãnh đạo phòng</option>
+              <option value="admin">Admin hệ thống</option>
+            </select>
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
               Họ tên & Cấp bậc
             </label>
             <input
@@ -107,25 +121,11 @@ export default function AdminView() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="VD: Đại úy Phạm Quốc Bảo"
-              className="w-full px-3 py-2 text-sm border border-[#dadce0] rounded-[4px]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#dadce0] rounded-[6px]"
             />
           </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Phân quyền
-            </label>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-[#dadce0] rounded-[4px] bg-white"
-            >
-              <option value="inspector">Cán bộ thanh tra</option>
-              <option value="leader">Lãnh đạo phòng</option>
-              <option value="admin">Admin hệ thống</option>
-            </select>
-          </div>
-          <div className="flex items-end">
-            <Button type="submit" variant="primary" size="md" hasLeadingIcon className="w-full">
+          <div className="md:col-span-2 pt-1">
+            <Button type="submit" variant="primary" size="md" hasLeadingIcon className="w-full sm:w-auto">
               <UserPlus className="w-4 h-4" />
               Thêm tài khoản
             </Button>
@@ -133,34 +133,34 @@ export default function AdminView() {
         </form>
 
         {formMsg && (
-          <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-[4px]">
+          <div className="text-sm text-emerald-900 bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-lg">
             {formMsg}
           </div>
         )}
       </div>
 
       {/* Danh sách tài khoản */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
             <Users className="w-5 h-5 text-[#0F2942]" />
-            <h3 className="text-base font-semibold text-slate-900">
+            <h3 className="text-lg font-bold text-slate-900">
               Danh sách Tài khoản Hệ thống ({users.length})
             </h3>
           </div>
-          <span className="text-xs text-slate-500">Mật khẩu mặc định demo: 123</span>
+          <span className="text-sm text-slate-600">Mật khẩu mặc định demo: <code className="font-mono font-semibold text-slate-800">123</code></span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200">
-                <th className="py-3 px-4">Tài khoản</th>
-                <th className="py-3 px-4">Họ tên & Chức danh</th>
-                <th className="py-3 px-4">Vai trò phân quyền</th>
-                <th className="py-3 px-4">Đăng nhập gần nhất</th>
-                <th className="py-3 px-4 text-center">Trạng thái</th>
-                <th className="py-3 px-4 text-right">Thao tác</th>
+              <tr className="bg-slate-50 text-[0.8125rem] font-semibold text-slate-700 border-b border-slate-200">
+                <th className="py-3.5 px-5">Tài khoản</th>
+                <th className="py-3.5 px-5">Họ tên & Chức danh</th>
+                <th className="py-3.5 px-5">Vai trò phân quyền</th>
+                <th className="py-3.5 px-5">Đăng nhập gần nhất</th>
+                <th className="py-3.5 px-5 text-center">Trạng thái</th>
+                <th className="py-3.5 px-5 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -169,34 +169,34 @@ export default function AdminView() {
                 const roleInfo = ROLES[u.role];
                 return (
                   <tr key={u.id} className="hover:bg-slate-50/70">
-                    <td className="py-3 px-4 font-mono text-xs font-semibold text-slate-700">
+                    <td className="py-4 px-5 font-mono text-[0.8125rem] font-semibold text-slate-800 whitespace-nowrap">
                       {u.username}
                       {isSelf && (
-                        <span className="ml-1.5 px-1.5 py-0.5 rounded bg-slate-200 text-[10px] font-sans">
+                        <span className="ml-2 px-2 py-0.5 rounded bg-slate-200 text-xs font-sans text-slate-800">
                           Bạn
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4">
-                      <div className="font-medium text-slate-900">{u.fullName}</div>
-                      <div className="text-xs text-slate-500">{u.title}</div>
+                    <td className="py-4 px-5">
+                      <div className="font-semibold text-slate-900 text-[0.9375rem]">{u.fullName}</div>
+                      <div className="text-[0.8125rem] text-slate-600 mt-0.5">{u.title}</div>
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-4 px-5">
                       <select
                         value={u.role}
                         disabled={isSelf}
                         onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                        className={`px-2.5 py-1 text-xs font-medium rounded-[4px] border ${roleInfo.badgeClass} disabled:opacity-70`}
+                        className={`px-3 py-1.5 text-[0.8125rem] font-semibold rounded-[6px] border ${roleInfo.badgeClass} disabled:opacity-70`}
                       >
                         <option value="inspector">Cán bộ thanh tra</option>
                         <option value="leader">Lãnh đạo phòng</option>
                         <option value="admin">Quản trị (Admin)</option>
                       </select>
                     </td>
-                    <td className="py-3 px-4 text-xs text-slate-500">{u.lastLogin}</td>
-                    <td className="py-3 px-4 text-center">
+                    <td className="py-4 px-5 text-sm tabular-nums text-slate-600 whitespace-nowrap">{u.lastLogin}</td>
+                    <td className="py-4 px-5 text-center">
                       <span
-                        className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+                        className={`inline-block px-3 py-1 rounded-full text-[0.8125rem] font-semibold border ${
                           u.active
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                             : 'bg-red-50 text-red-800 border-red-200'
@@ -205,7 +205,7 @@ export default function AdminView() {
                         {u.active ? 'Hoạt động' : 'Đang khóa'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right">
+                    <td className="py-4 px-5 text-right">
                       <Button
                         variant={u.active ? 'warning-outlined' : 'success'}
                         size="sm"
@@ -215,12 +215,12 @@ export default function AdminView() {
                       >
                         {u.active ? (
                           <>
-                            <Lock className="w-3.5 h-3.5" />
+                            <Lock className="w-4 h-4" />
                             Khóa
                           </>
                         ) : (
                           <>
-                            <Unlock className="w-3.5 h-3.5" />
+                            <Unlock className="w-4 h-4" />
                             Mở khóa
                           </>
                         )}
@@ -234,31 +234,31 @@ export default function AdminView() {
         </div>
       </div>
 
-      {/* Ma trận phân quyền & Cấu hình */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200 flex items-center gap-2">
+      {/* Ma trận phân quyền & Cấu hình xếp dọc toàn chiều rộng */}
+      <div className="space-y-8">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="p-6 border-b border-slate-200 flex items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-[#0F2942]" />
-            <h3 className="text-base font-semibold text-slate-900">
+            <h3 className="text-lg font-bold text-slate-900">
               Ma trận Phân quyền Chức năng (RBAC)
             </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-slate-50 font-semibold text-slate-600 border-b border-slate-200">
-                  <th className="py-2.5 px-4">Chức năng nghiệp vụ</th>
-                  <th className="py-2.5 px-3 text-center">Cán bộ TT</th>
-                  <th className="py-2.5 px-3 text-center">Lãnh đạo</th>
-                  <th className="py-2.5 px-3 text-center">Admin</th>
+                <tr className="bg-slate-50 text-[0.8125rem] font-semibold text-slate-700 border-b border-slate-200">
+                  <th className="py-3.5 px-5">Chức năng nghiệp vụ</th>
+                  <th className="py-3.5 px-4 text-center">Cán bộ TT</th>
+                  <th className="py-3.5 px-4 text-center">Lãnh đạo</th>
+                  <th className="py-3.5 px-4 text-center">Admin</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {PERMISSION_MATRIX.map((row, idx) => (
-                  <tr key={idx}>
-                    <td className="py-2.5 px-4 text-slate-800 font-medium">{row.feature}</td>
+                  <tr key={idx} className="hover:bg-slate-50/60">
+                    <td className="py-3.5 px-5 text-slate-800 font-medium">{row.feature}</td>
                     {['inspector', 'leader', 'admin'].map((k) => (
-                      <td key={k} className="py-2.5 px-3 text-center">
+                      <td key={k} className="py-3.5 px-4 text-center">
                         {row[k] ? (
                           <Check className="w-4 h-4 text-emerald-600 mx-auto" />
                         ) : (
@@ -273,16 +273,19 @@ export default function AdminView() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
-          <div className="flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+          <div className="flex items-center gap-2.5">
             <SlidersHorizontal className="w-5 h-5 text-[#0F2942]" />
-            <h3 className="text-base font-semibold text-slate-900">Cấu hình Hệ thống</h3>
+            <h3 className="text-lg font-bold text-slate-900">Cấu hình Hệ thống</h3>
           </div>
 
-          <div className="space-y-3 text-xs">
+          <div className="space-y-4 text-sm max-w-2xl">
             <div>
-              <label className="block font-medium text-slate-700 mb-1">
-                Ngưỡng cảnh báo Rủi ro Cao (điểm): <strong>{systemConfig.riskHighThreshold}</strong>
+              <label className="block font-medium text-slate-800 mb-2">
+                Ngưỡng cảnh báo Rủi ro Cao (điểm):{' '}
+                <strong className="tabular-nums text-base text-[#0F2942]">
+                  {systemConfig.riskHighThreshold}
+                </strong>
               </label>
               <input
                 type="range"
@@ -299,7 +302,7 @@ export default function AdminView() {
               />
             </div>
 
-            <label className="flex items-start gap-2.5 pt-2 cursor-pointer">
+            <label className="flex items-start gap-3 pt-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={systemConfig.requireLeaderApproval}
@@ -309,14 +312,14 @@ export default function AdminView() {
                     requireLeaderApproval: e.target.checked,
                   }))
                 }
-                className="mt-0.5 accent-[#0F2942]"
+                className="mt-1 w-4 h-4 accent-[#0F2942]"
               />
-              <span className="text-slate-700">
+              <span className="text-slate-800 leading-relaxed">
                 Bắt buộc <strong>Lãnh đạo phòng</strong> phê duyệt kế hoạch do Cán bộ đề xuất
               </span>
             </label>
 
-            <label className="flex items-start gap-2.5 cursor-pointer">
+            <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
                 checked={systemConfig.requireHumanVerification}
@@ -326,10 +329,33 @@ export default function AdminView() {
                     requireHumanVerification: e.target.checked,
                   }))
                 }
-                className="mt-0.5 accent-[#0F2942]"
+                className="mt-1 w-4 h-4 accent-[#0F2942]"
               />
-              <span className="text-slate-700">
+              <span className="text-slate-800 leading-relaxed">
                 Bắt buộc kiểm chứng số liệu gốc trước khi Lãnh đạo ký phát hành báo cáo (NQ 32-NQ/TW)
+              </span>
+            </label>
+
+            <label className="flex items-start gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={systemConfig.requirePkiSign}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setSystemConfig((prev) => ({
+                    ...prev,
+                    requirePkiSign: checked,
+                  }));
+                  addLog(
+                    `${checked ? 'Bật' : 'Tắt'} yêu cầu ký số PKI Token (Ban Cơ yếu) khi phê duyệt`,
+                    currentUser,
+                    { category: 'admin', targetCode: 'CFG-PKI' }
+                  );
+                }}
+                className="mt-1 w-4 h-4 accent-[#0F2942]"
+              />
+              <span className="text-slate-800 leading-relaxed">
+                Bắt buộc ký số <strong>PKI Token (Ban Cơ yếu)</strong> khi phê duyệt kế hoạch, phát hành báo cáo và chốt kết luận
               </span>
             </label>
           </div>

@@ -1,8 +1,20 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
   body {
-    font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
   }
 }
 
@@ -62,4 +74,78 @@
   box-shadow:
     0 1px 2px 0 rgba(60, 64, 67, 0.3),
     0 1px 2px 0 rgba(60, 64, 67, 0.18);
+}
+
+/* Chế độ Tương phản cao (High Contrast) theo tinh thần Nghị định 42/2022/NĐ-CP */
+html.high-contrast body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.high-contrast main,
+html.high-contrast header {
+  filter: contrast(1.16);
+}
+
+html.high-contrast .border-slate-200,
+html.high-contrast .border-slate-300,
+html.high-contrast .border-slate-100 {
+  border-color: #1e293b !important;
+}
+
+html.high-contrast .text-slate-500,
+html.high-contrast .text-slate-600,
+html.high-contrast .text-slate-400 {
+  color: #0f172a !important;
+}
+
+html.high-contrast button:focus-visible,
+html.high-contrast input:focus-visible,
+html.high-contrast select:focus-visible {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px;
+}
+
+/* Nền hoa sen căn tỷ lệ 1:2 và hòa sắc xanh navy cho thanh Sidebar */
+.sidebar-lotus-photo {
+  background-image: url('/sidebar-lotus-bg.jpg');
+  background-size: 100% auto;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  filter: saturate(0.76) brightness(0.88) contrast(0.98);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.28) 20%,
+    rgba(0, 0, 0, 0.88) 46%,
+    #000 66%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.28) 20%,
+    rgba(0, 0, 0, 0.88) 46%,
+    #000 66%,
+    #000 100%
+  );
+}
+
+.sidebar-lotus-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 41, 66, 0.94) 0%,
+    rgba(15, 41, 66, 0.82) 38%,
+    rgba(15, 41, 66, 0.24) 64%,
+    rgba(10, 29, 52, 0.56) 84%,
+    rgba(8, 22, 40, 0.86) 100%
+  );
+}
+
+html.high-contrast .sidebar-lotus-photo {
+  opacity: 0.16;
+}
+
+html.high-contrast .sidebar-lotus-tint {
+  background: rgba(7, 20, 38, 0.94);
 }

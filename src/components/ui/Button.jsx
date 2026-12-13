@@ -14,9 +14,9 @@ const VARIANT_CLASSES = {
 };
 
 const SIZE_CLASSES = {
-  sm: 'h-8 text-[13px] gap-1.5',
-  md: 'h-9 text-sm gap-2',
-  lg: 'h-10 text-sm gap-2',
+  sm: 'h-9 text-sm gap-1.5',
+  md: 'h-10 text-sm gap-2',
+  lg: 'h-11 text-[0.9375rem] gap-2',
 };
 
 const PADDING_CLASSES = {
@@ -91,7 +91,7 @@ export function SegmentedButtons({ options, value, onChange, className = '' }) {
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option)}
-            className={`relative h-8 px-3 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F2942]/40 ${
+            className={`relative h-9 px-3.5 text-sm font-medium tracking-[0.005em] whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F2942]/40 ${
               active
                 ? 'bg-[#0F2942] text-white'
                 : 'bg-white text-slate-700 hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08]'
