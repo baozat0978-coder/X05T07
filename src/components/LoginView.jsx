@@ -184,8 +184,8 @@ export default function LoginView() {
               className="w-12 h-12 object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
             />
             <div>
-              <div className="text-xl sm:text-[1.375rem] font-bold tracking-tight leading-none drop-shadow-sm">
-                ThanhTraSố<span className="text-amber-400">.</span>
+              <div className="text-xl sm:text-[1.375rem] font-bold tracking-normal leading-none drop-shadow-sm">
+                Thanh Tra Số<span className="text-amber-400">.</span>
               </div>
               <div className="text-xs font-medium text-slate-200/85 tracking-wide mt-1">
                 BỘ CÔNG AN • PHÂN HỆ PHÒNG 1 (X05)
