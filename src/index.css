@@ -112,21 +112,21 @@ html.high-contrast select:focus-visible {
   background-size: 100% auto;
   background-position: center bottom;
   background-repeat: no-repeat;
-  filter: saturate(0.76) brightness(0.88) contrast(0.98);
+  filter: saturate(0.95) brightness(0.96) contrast(1.02);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 20%,
-    rgba(0, 0, 0, 0.88) 46%,
-    #000 66%,
+    rgba(0, 0, 0, 0.45) 16%,
+    rgba(0, 0, 0, 0.94) 36%,
+    #000 52%,
     #000 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 20%,
-    rgba(0, 0, 0, 0.88) 46%,
-    #000 66%,
+    rgba(0, 0, 0, 0.45) 16%,
+    rgba(0, 0, 0, 0.94) 36%,
+    #000 52%,
     #000 100%
   );
 }
@@ -134,18 +134,25 @@ html.high-contrast select:focus-visible {
 .sidebar-lotus-tint {
   background: linear-gradient(
     180deg,
-    rgba(15, 41, 66, 0.94) 0%,
-    rgba(15, 41, 66, 0.82) 38%,
-    rgba(15, 41, 66, 0.24) 64%,
-    rgba(10, 29, 52, 0.56) 84%,
-    rgba(8, 22, 40, 0.86) 100%
+    rgba(15, 41, 66, 0.88) 0%,
+    rgba(15, 41, 66, 0.68) 32%,
+    rgba(15, 41, 66, 0.22) 52%,
+    rgba(15, 41, 66, 0.1) 70%,
+    rgba(10, 28, 48, 0.42) 100%
   );
 }
 
 html.high-contrast .sidebar-lotus-photo {
-  opacity: 0.16;
+  opacity: 0.78;
 }
 
 html.high-contrast .sidebar-lotus-tint {
-  background: rgba(7, 20, 38, 0.94);
+  background: linear-gradient(
+    180deg,
+    rgba(7, 20, 38, 0.92) 0%,
+    rgba(7, 20, 38, 0.78) 36%,
+    rgba(7, 20, 38, 0.34) 56%,
+    rgba(7, 20, 38, 0.22) 74%,
+    rgba(7, 20, 38, 0.52) 100%
+  );
 }

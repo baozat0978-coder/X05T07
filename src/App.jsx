@@ -99,7 +99,7 @@ function AppShell() {
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden bg-gradient-to-b from-[#0F2942] via-[#133352] to-[#0B2038] text-white shrink-0 border-r border-[#0F2942]/15">
         {/* Ảnh nền hoa sen giữ nguyên tỷ lệ 1:2, hòa tan mượt vào nền xanh navy */}
         <div
-          className="sidebar-lotus-photo absolute inset-x-0 bottom-0 w-full aspect-[1/2] max-h-[72%] pointer-events-none"
+          className="sidebar-lotus-photo absolute inset-x-0 bottom-0 w-full aspect-[1/2] max-h-[82%] pointer-events-none"
           aria-hidden="true"
         />
         {/* Lớp phủ hòa sắc xanh navy: dịu vùng hoa sen, giữ tương phản sắc nét ở đầu & đáy */}
@@ -109,7 +109,7 @@ function AppShell() {
         />
 
         <div className="relative z-10 flex flex-col h-full">
-          <div className="p-5 border-b border-white/15 flex items-center gap-3">
+          <div className="px-5 py-4 border-b border-white/15 flex items-center gap-3">
             <img
               src="/logo-bca.png"
               alt="Logo Bộ Công an"
@@ -125,7 +125,7 @@ function AppShell() {
             </div>
           </div>
 
-          <nav className="flex-1 p-3.5 space-y-1.5 overflow-y-auto">
+          <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
             {visibleNavItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -134,10 +134,10 @@ function AppShell() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-[6px] text-[0.9375rem] font-medium tracking-[0.005em] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[6px] text-[0.9375rem] font-medium tracking-[0.005em] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                     active
                       ? 'bg-white text-[#0F2942] font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.28)]'
-                      : 'text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] hover:bg-white/15 active:bg-white/20'
+                      : 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)] hover:bg-white/15 active:bg-white/20'
                   }`}
                 >
                   <Icon className="w-[18px] h-[18px] shrink-0" />
@@ -147,7 +147,7 @@ function AppShell() {
             })}
           </nav>
 
-          <div className="p-3.5 m-3 rounded-lg bg-[#0A1E36]/75 backdrop-blur-md border border-white/15 text-xs text-slate-100 space-y-1.5 shadow-sm">
+          <div className="p-3.5 m-3 rounded-lg bg-[#0A1E36]/80 backdrop-blur-md border border-white/20 text-xs text-slate-100 space-y-1.5 shadow-md">
             <div className="font-semibold text-white truncate">{currentUser.fullName}</div>
             <div className="text-slate-200 truncate">{currentUser.title}</div>
             <div className="pt-1 flex flex-wrap items-center gap-1.5">
@@ -174,7 +174,7 @@ function AppShell() {
           />
           <aside className="relative w-64 overflow-hidden bg-gradient-to-b from-[#0F2942] via-[#133352] to-[#0B2038] text-white flex flex-col z-10">
             <div
-              className="sidebar-lotus-photo absolute inset-x-0 bottom-0 w-full aspect-[1/2] max-h-[72%] pointer-events-none"
+              className="sidebar-lotus-photo absolute inset-x-0 bottom-0 w-full aspect-[1/2] max-h-[82%] pointer-events-none"
               aria-hidden="true"
             />
             <div
