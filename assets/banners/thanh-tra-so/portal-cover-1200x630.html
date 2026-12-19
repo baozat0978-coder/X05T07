@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Banner — Thanh tra số Social Cover (1200×630)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #E7ECEA; display: grid; place-items: center; min-height: 100vh; font-family: 'IBM Plex Sans', sans-serif; }
+      .banner {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #F3F5F4;
+        color: #121716;
+        display: grid;
+        grid-template-columns: 7fr 3fr;
+        border: 1px solid #C7CECB;
+      }
+      .left {
+        padding: 68px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #FFFFFF;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #0F5C5C;
+      }
+      .rule { width: 56px; height: 2px; background: #B8901F; margin-bottom: 24px; }
+      h1 {
+        font-family: 'IBM Plex Serif', Georgia, serif;
+        font-size: 52px;
+        line-height: 1.15;
+        font-weight: 600;
+        color: #121716;
+      }
+      p { margin-top: 20px; font-size: 19px; line-height: 1.5; color: #3E4845; max-width: 580px; }
+      .footer { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid #DFE4E2; }
+      .meta { font-size: 16px; color: #596360; font-weight: 500; }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 24px;
+        border-radius: 8px;
+        background: #0F5C5C;
+        color: #FFFFFF;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .right {
+        position: relative;
+        background:
+          radial-gradient(circle at 50% 35%, rgba(20, 114, 107, 0.45), transparent 60%),
+          linear-gradient(160deg, #081210 0%, #0D1B18 60%, #0E3A30 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        color: #E5C76B;
+        border-left: 2px solid #B8901F;
+      }
+      .right img { width: 132px; height: 160px; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)); }
+      .right span { font-size: 16px; font-weight: 600; letter-spacing: 0.14em; }
+    </style>
+  </head>
+  <body>
+    <section class="banner">
+      <div class="left">
+        <div class="eyebrow">Thanh tra Bộ Công an • Phòng 1</div>
+        <div>
+          <div class="rule"></div>
+          <h1>Cổng điều hành<br />Thanh tra số</h1>
+          <p>Quản trị trực ban 24/24, cảnh báo rủi ro đơn vị, chống chồng chéo và đôn đốc kết luận thanh tra.</p>
+        </div>
+        <div class="footer">
+          <span class="meta">Chuẩn mực • Minh bạch • Kỷ luật</span>
+          <span class="cta">Khám phá hệ thống</span>
+        </div>
+      </div>
+      <div class="right">
+        <img src="../../../src/assets/logo-thanhtra.png" alt="Biểu trưng Thanh tra Bộ Công an" />
+        <span>THANH TRA SỐ</span>
+      </div>
+    </section>
+  </body>
+</html>

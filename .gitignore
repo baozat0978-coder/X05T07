@@ -14,3 +14,8 @@ dist/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Runtime & test logs / local uploads
+.playwright-mcp/
+server/data/*.sqlite*
+server/uploads/

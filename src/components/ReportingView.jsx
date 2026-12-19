@@ -1,37 +1,116 @@
-import React, { useState } from 'react';
-import { FileSpreadsheet, Sparkles, CheckSquare, AlertTriangle, Printer, Stamp, Lock } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import {
+  FileSpreadsheet,
+  FileText,
+  CheckSquare,
+  AlertTriangle,
+  Printer,
+  Stamp,
+  Lock,
+  ArrowRight,
+  Download,
+  X,
+  ChevronRight,
+  CalendarClock,
+  UserCheck,
+  ShieldCheck,
+  CheckCircle2,
+} from 'lucide-react';
 import { unitReports } from '../data/mockData';
 import { useApp } from '../context/AuthContext';
-import { Button } from './ui/Button';
+import { useToast } from '../hooks/useToast';
+import { triggerBlobDownload } from '../utils/format';
+import { useExecutiveEntrance } from '../utils/motion';
+import {
+  buildUnitReportBody,
+  buildOfficialHeaderHtml,
+  buildOfficialFooterHtml,
+  wrapWordDocument,
+  buildUnitCsv,
+} from '../utils/reportExport';
+import { Button, IconButton } from './ui/Button';
+import { OverlayPortal } from './ui/OverlayPortal';
 
 export default function ReportingView() {
-  const { permissions, addLog, systemConfig } = useApp();
+  const { permissions, addLog, systemConfig, signWeeklyReport } = useApp();
   const [generated, setGenerated] = useState(false);
   const [verified, setVerified] = useState(false);
+  const pageRef = useRef(null);
+  useExecutiveEntrance(pageRef, []);
   const [published, setPublished] = useState(false);
+  const [signatureSeal, setSignatureSeal] = useState(null);
+  const [selectedReport, setSelectedReport] = useState(null);
+  const [toastMsg, showToast] = useToast(3000);
 
   const totalInspections = unitReports.reduce((acc, r) => acc + r.inspections, 0);
   const totalPetitions = unitReports.reduce((acc, r) => acc + r.petitionsHandled, 0);
+  const submittedCount = unitReports.filter((r) => r.status === 'Đã nộp').length;
+
+  const handleExportUnitDoc = (report) => {
+    const fileName = `BaoCao_${report.id}_Tuan49.doc`;
+    const body =
+      buildOfficialHeaderHtml({
+        docNumber: `Số: ${report.id}/BC-X05-P1`,
+        title: `BÁO CÁO TÌNH HÌNH CÔNG TÁC — ${report.period}`,
+        subtitle: report.unit,
+      }) +
+      buildUnitReportBody(report) +
+      buildOfficialFooterHtml({});
+    const docHtml = wrapWordDocument(`Báo cáo ${report.unit}`, body);
+    triggerBlobDownload(docHtml, fileName, 'application/msword;charset=utf-8');
+    addLog(`Xuất báo cáo Word (${fileName}) cho ${report.unit}`);
+    showToast(`Đã xuất "${fileName}".`);
+  };
+
+  const handleExportUnitCsv = (report) => {
+    const fileName = `DauViec_${report.id}_Tuan49.csv`;
+    triggerBlobDownload(buildUnitCsv(report), fileName, 'text/csv;charset=utf-8');
+    addLog(`Xuất bảng công việc CSV (${fileName}) cho ${report.unit}`);
+    showToast(`Đã xuất "${fileName}".`);
+  };
+
+  const handleExportConsolidatedDoc = () => {
+    const summaryBody = `
+      ${buildOfficialHeaderHtml({
+        docNumber: 'Số: 49/BC-X05-P1',
+        title: 'BÁO CÁO TỔNG HỢP CÔNG TÁC TUẦN 49 / 2026',
+        subtitle: 'Phân hệ tổng hợp điều hành — Phòng 1 (Thanh tra Bộ)',
+      })}
+      <section style="margin-bottom:18px;">
+        <p><strong>Tổng số cuộc thanh tra:</strong> ${totalInspections} &nbsp;|&nbsp; <strong>Đơn thư đã xử lý:</strong> ${totalPetitions}</p>
+        <p><strong>1. Thanh tra chuyên đề:</strong> Triển khai ${totalInspections} cuộc; trọng tâm an toàn thông tin (Phòng 3) và tài sản công (Phòng 4).</p>
+        <p><strong>2. Tiếp dân &amp; KNTC:</strong> Giải quyết ${totalPetitions} đơn thư; nổi lên nhóm kiến nghị về quy trình xử phạt hành chính (BC-01).</p>
+        <p><strong>3. Kiến nghị điều hành:</strong> Đôn đốc Công an tỉnh M nộp báo cáo trước 16:00 và xử lý dứt điểm kiến nghị quá hạn.</p>
+      </section>
+      <hr/>
+      ${unitReports.map((r) => buildUnitReportBody(r)).join('<hr/>')}
+      ${buildOfficialFooterHtml({})}`;
+    const combinedHtml = wrapWordDocument('Dự thảo Báo cáo Tuần 49/2026', summaryBody);
+    const fileName = 'DuThao_BaoCao_Tuan49_2026.doc';
+    triggerBlobDownload(combinedHtml, fileName, 'application/msword;charset=utf-8');
+    addLog('Xuất tệp Dự thảo Báo cáo Tuần 49/2026');
+    showToast(`Đã xuất "${fileName}".`);
+  };
 
   return (
-    <div className="space-y-6">
-      {/* Thanh công cụ tổng hợp */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <FileSpreadsheet className="w-5 h-5 text-[#0F2942]" />
-            <h3 className="text-base font-semibold text-slate-900">
-              Trung tâm Tổng hợp Số liệu & Báo cáo Thông minh (Tuần 49 / 2026)
-            </h3>
+    <div ref={pageRef} className="space-y-6">
+      <div data-gsap="reveal" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink">
+            <span className="w-4 h-[1.5px] bg-brand" aria-hidden="true" />
+            Tổng hợp định kỳ
           </div>
-          <p className="text-xs text-slate-500 mt-1">
-            Tự động tổng hợp từ biểu mẫu trực tuyến của các phòng nghiệp vụ và thanh tra địa phương, kèm trợ lý AI có kiểm chứng nguồn.
+          <h1 className="text-2xl sm:text-[28px] font-bold text-ink tracking-tight leading-tight">
+            Tổng hợp Báo cáo Tuần 49
+          </h1>
+          <p className="text-[13px] text-ink-muted tabular-nums">
+            Đã nộp {submittedCount}/{unitReports.length} đơn vị
           </p>
         </div>
 
         <Button
           variant="primary"
-          size="lg"
+          size="md"
           hasLeadingIcon
           onClick={() => {
             setGenerated(true);
@@ -39,163 +118,399 @@ export default function ReportingView() {
             setPublished(false);
             addLog('Tổng hợp dự thảo Báo cáo Tuần 49/2026');
           }}
-          className="shrink-0"
         >
-          <Sparkles className="w-4 h-4 text-amber-300" />
-          Tổng hợp Báo cáo tự động (1-Click)
+          <FileSpreadsheet className="w-4 h-4 text-emerald-100" />
+          {generated ? 'Tổng hợp lại báo cáo' : 'Tổng hợp báo cáo'}
+          <ArrowRight className="w-3.5 h-3.5 opacity-80" />
         </Button>
       </div>
 
-      {/* Bảng báo cáo thành phần */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-          <h4 className="text-sm font-semibold text-slate-900">
-            Tiến độ nộp báo cáo định kỳ về Phòng 1
-          </h4>
-          <span className="text-xs text-slate-500">
-            Đã nộp: <strong>3/4</strong> đơn vị
-          </span>
+      {toastMsg && (
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-success-soft border border-success-border text-success-ink text-xs font-medium">
+          <CheckCircle2 className="w-3.5 h-3.5 text-success-ink shrink-0" />
+          {toastMsg}
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200">
-                <th className="py-3 px-4">Đơn vị gửi</th>
-                <th className="py-3 px-4">Thời gian nộp</th>
-                <th className="py-3 px-4 text-center">Số cuộc TT</th>
-                <th className="py-3 px-4 text-center">Đơn thư giải quyết</th>
-                <th className="py-3 px-4 text-center">Trạng thái</th>
-                <th className="py-3 px-4">Điểm nổi bật trích xuất</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
-              {unitReports.map((r) => (
-                <tr key={r.id} className="hover:bg-slate-50/70">
-                  <td className="py-3 px-4 font-medium text-slate-900">{r.unit}</td>
-                  <td className="py-3 px-4 text-xs text-slate-600">{r.submittedAt}</td>
-                  <td className="py-3 px-4 text-center font-semibold">{r.inspections}</td>
-                  <td className="py-3 px-4 text-center font-semibold">{r.petitionsHandled}</td>
-                  <td className="py-3 px-4 text-center">
-                    <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        r.status === 'Đã nộp'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}
-                    >
-                      {r.status}
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-xs text-slate-600 max-w-md">{r.highlight}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      )}
+
+      {/* Tiến độ nộp báo cáo — Click vào từng thẻ để mở báo cáo chi tiết + xuất */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {unitReports.map((r) => {
+          const isDone = r.status === 'Đã nộp';
+          const ongoingCount = r.ongoingTasks?.length || 0;
+          return (
+            <div
+              key={r.id}
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedReport(r)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedReport(r);
+                }
+              }}
+              className="group card-elevated card-elevated-hover rounded-2xl p-4 sm:p-5 space-y-3 flex flex-col justify-between min-w-0 cursor-pointer text-left hover:border-[#0E6E35]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E6E35]/35"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-ink break-words group-hover:text-brand-ink transition-colors">
+                    {r.unit}
+                  </div>
+                  <div className="font-mono text-[11px] text-ink-muted mt-0.5">
+                    {r.submittedAt}
+                  </div>
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${
+                    isDone
+                      ? 'bg-success-soft text-success-ink border-success-border'
+                      : 'bg-warning-soft text-warning-ink border-warning-border'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isDone ? 'bg-success-dot' : 'bg-warning-dot'
+                    }`}
+                  />
+                  {r.status}
+                </span>
+              </div>
+
+              <p className="text-xs text-ink-secondary leading-relaxed">{r.highlight}</p>
+
+              <div className="pt-3 border-t border-line-subtle space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
+                  <div>
+                    <span className="text-ink-muted">Cuộc TT: </span>
+                    <strong className="font-mono text-ink tabular-nums">{r.inspections}</strong>
+                  </div>
+                  <div>
+                    <span className="text-ink-muted">Đơn thư: </span>
+                    <strong className="font-mono text-ink tabular-nums">{r.petitionsHandled}</strong>
+                  </div>
+                  <div>
+                    <span className="text-ink-muted">Đúng hạn: </span>
+                    <strong className="font-mono text-ink tabular-nums">{r.onTimeRate}</strong>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-[11.5px] font-semibold text-brand-ink">
+                  <span>{ongoingCount} đầu công việc đang tiến hành</span>
+                  <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    Xem báo cáo &amp; xuất
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Bản thảo báo cáo tự động sinh ra */}
+      {/* Bản thảo văn bản báo cáo tổng hợp */}
       {generated && (
-        <div className="bg-white rounded-xl border-2 border-[#0F2942]/20 p-5 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-3">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2942] bg-blue-50 px-2.5 py-1 rounded-md">
-                <Sparkles className="w-3.5 h-3.5" />
-                Dự thảo Báo cáo Tổng hợp Tuần 49/2026 (AI hỗ trợ có kiểm soát)
-              </span>
+        <div className="card-elevated rounded-2xl overflow-hidden animate-enter">
+          <div className="emerald-gradient-surface text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <FileText className="w-4 h-4 text-emerald-100" />
+              <span className="text-sm font-bold">Dự thảo Báo cáo Tuần 49 / 2026</span>
             </div>
-            <Button
-              variant="outlined"
-              size="sm"
-              hasLeadingIcon
-              onClick={() => window.print()}
-              className="self-start"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              In / Xuất bản thảo
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-xs text-slate-500">Tổng số cuộc thanh tra trong tuần</div>
-              <div className="text-xl font-bold text-slate-900 mt-1">{totalInspections} cuộc</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Nguồn: BC-01 → BC-04</div>
-            </div>
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-xs text-slate-500">Tổng đơn thư đã xử lý</div>
-              <div className="text-xl font-bold text-slate-900 mt-1">{totalPetitions} đơn</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Nguồn: Phòng 2 & Thanh tra tỉnh M</div>
-            </div>
-            <div className="p-3 rounded-lg bg-amber-50 border border-amber-200">
-              <div className="text-xs text-amber-800 font-medium flex items-center gap-1">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                Cảnh báo bất thường cần lưu ý
-              </div>
-              <div className="text-xs text-amber-900 mt-1">
-                Thanh tra Công an tỉnh M chưa chốt báo cáo chính thức và có 02 vụ việc tồn đọng.
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-lg bg-slate-50 text-sm text-slate-800 space-y-2 leading-relaxed">
-            <p className="font-semibold">Tóm tắt nhận định tổng hợp (gợi ý trình Lãnh đạo):</p>
-            <p>
-              1. <strong>Về công tác thanh tra:</strong> Trong tuần 49, toàn lực lượng triển khai {totalInspections} cuộc thanh tra theo kế hoạch; trọng tâm là thanh tra chuyên đề an toàn thông tin, bảo mật dữ liệu (Phòng 3) và quản lý tài sản công (Phòng 4).
-            </p>
-            <p>
-              2. <strong>Về tiếp công dân, giải quyết KNTC:</strong> Đã giải quyết {totalPetitions} đơn thư; nổi lên nhóm kiến nghị liên quan đến quy trình xử phạt hành chính tại cơ sở (trích từ <em>BC-01</em>).
-            </p>
-            <p>
-              3. <strong>Đề xuất của Phòng 1:</strong> Đôn đốc Thanh tra Công an tỉnh M hoàn thành báo cáo trước 16:00 và xử lý dứt điểm 02 kiến nghị quá hạn.
-            </p>
-          </div>
-
-          {/* Nút kiểm chứng & Ký duyệt phát hành theo phân quyền */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-slate-200">
-            <p className="text-xs text-slate-500">
-              * Tuân thủ Nghị quyết 32-NQ/TW: Kết quả tổng hợp tự động chỉ dùng hỗ trợ, phải được cán bộ kiểm chứng bằng tài liệu gốc trước khi Lãnh đạo phòng ký phát hành.
-            </p>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 no-print">
               <Button
-                variant={verified ? 'success' : 'dark'}
-                size="md"
+                variant="banner-outlined"
+                size="sm"
                 hasLeadingIcon
-                onClick={() => {
-                  const next = !verified;
-                  setVerified(next);
-                  if (!next) setPublished(false);
-                  if (next) addLog('Xác nhận đã kiểm chứng số liệu gốc Báo cáo Tuần 49');
-                }}
+                onClick={handleExportConsolidatedDoc}
               >
-                <CheckSquare className="w-4 h-4" />
-                {verified ? 'Đã kiểm chứng số liệu gốc' : 'Xác nhận đã kiểm chứng'}
+                <Download className="w-3.5 h-3.5" />
+                Xuất báo cáo
               </Button>
+              <Button
+                variant="banner-outlined"
+                size="sm"
+                hasLeadingIcon
+                onClick={() => window.print()}
+              >
+                <Printer className="w-3.5 h-3.5" />
+                In bản thảo
+              </Button>
+            </div>
+          </div>
 
-              {permissions.canPublishReport ? (
+          <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+            {/* 3 Con số nổi bật */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-brand-soft border border-brand-border">
+                <div className="text-xs text-success-ink font-medium">Cuộc thanh tra</div>
+                <div className="text-3xl font-extrabold text-success-ink mt-1 tabular-nums">
+                  {totalInspections}
+                </div>
+              </div>
+              <div className="p-4 rounded-xl bg-brand-soft border border-success-border">
+                <div className="text-xs text-success-ink font-medium">Đơn thư đã xử lý</div>
+                <div className="text-3xl font-extrabold text-success-ink mt-1 tabular-nums">
+                  {totalPetitions}
+                </div>
+              </div>
+              <div className="p-4 rounded-xl bg-warning-soft border border-warning-border">
+                <div className="text-xs text-warning-ink font-semibold flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-warning-ink" />
+                  Lưu ý trọng tâm
+                </div>
+                <div className="text-xs text-warning-ink mt-1.5 font-medium">
+                  Công an tỉnh M chưa chốt báo cáo (02 vụ việc tồn).
+                </div>
+              </div>
+            </div>
+
+            {/* Nội dung ngắn gọn, sắc nét */}
+            <div className="space-y-3 text-[13px] text-ink leading-relaxed max-w-4xl">
+              <p>
+                <strong>1. Thanh tra chuyên đề:</strong> Triển khai {totalInspections} cuộc; trọng tâm an toàn thông tin (Phòng 3) và tài sản công (Phòng 4).
+              </p>
+              <p>
+                <strong>2. Tiếp dân &amp; KNTC:</strong> Giải quyết {totalPetitions} đơn thư; nổi lên nhóm kiến nghị về quy trình xử phạt hành chính (<em>BC-01</em>).
+              </p>
+              <p>
+                <strong>3. Kiến nghị điều hành:</strong> Đôn đốc Công an tỉnh M nộp báo cáo trước 16:00 và xử lý dứt điểm 02 kiến nghị quá hạn.
+              </p>
+            </div>
+
+            {/* Xác nhận & Ký phát hành */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line-subtle no-print">
+              <span className="text-xs text-ink-muted">
+                Yêu cầu kiểm chứng số liệu gốc trước khi Lãnh đạo ký phát hành.
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
-                  variant={published ? 'success' : 'primary'}
+                  variant={verified ? 'success' : 'dark'}
                   size="md"
                   hasLeadingIcon
-                  disabled={systemConfig.requireHumanVerification && !verified}
                   onClick={() => {
-                    setPublished(true);
-                    addLog('Ký duyệt phát hành chính thức Báo cáo Tuần 49/2026');
+                    const next = !verified;
+                    setVerified(next);
+                    if (!next) setPublished(false);
+                    if (next) addLog('Xác nhận đã kiểm chứng số liệu gốc Báo cáo Tuần 49');
                   }}
                 >
-                  <Stamp className="w-4 h-4" />
-                  {published ? 'Đã ký phát hành' : 'Ký duyệt phát hành'}
+                  <CheckSquare className="w-4 h-4" />
+                  {verified ? 'Đã kiểm chứng' : 'Xác nhận kiểm chứng'}
                 </Button>
-              ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-2 rounded-[4px] bg-slate-100 text-[11px] font-medium text-slate-500">
-                  <Lock className="w-3.5 h-3.5" />
-                  Ký phát hành: Lãnh đạo phòng
-                </span>
-              )}
+
+                {permissions.canPublishReport ? (
+                  <Button
+                    variant={published ? 'success' : 'primary'}
+                    size="md"
+                    hasLeadingIcon
+                    disabled={systemConfig.requireHumanVerification && !verified}
+                    onClick={async () => {
+                      const seal = await signWeeklyReport('Tuần 49 / 2026', {
+                        totalInspections,
+                        totalPetitions,
+                        submittedCount,
+                      });
+                      setSignatureSeal(seal);
+                      setPublished(true);
+                      showToast('Đã ký phát hành điện tử Báo cáo Tuần 49/2026.');
+                    }}
+                  >
+                    <Stamp className="w-4 h-4" />
+                    {published ? 'Đã ký phát hành' : 'Ký phát hành'}
+                  </Button>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-subtle border border-line text-xs font-medium text-ink-muted">
+                    <Lock className="w-3.5 h-3.5" />
+                    Lãnh đạo ký duyệt
+                  </span>
+                )}
+              </div>
             </div>
+
+            {published && signatureSeal && (
+              <div className="rounded-xl bg-success-soft border border-success-border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="inline-flex items-center gap-2 text-success-ink font-semibold">
+                  <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Đã đóng dấu xác thực: {signatureSeal.signedBy} • {signatureSeal.signedAt}</span>
+                </div>
+                <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                  SHA-256: {signatureSeal.digest.slice(0, 20)}…
+                </span>
+              </div>
+            )}
           </div>
         </div>
       )}
+
+      {/* Modal Báo cáo chi tiết đơn vị: các đầu công việc đang tiến hành & Chức năng Xuất */}
+      <OverlayPortal open={Boolean(selectedReport)} onClose={() => setSelectedReport(null)}>
+        {selectedReport && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="unit-report-title"
+            className="bg-surface rounded-2xl border border-line shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="emerald-gradient-surface text-white px-4 py-3.5 sm:px-6 sm:py-4 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-emerald-100 font-semibold uppercase tracking-wider">
+                  <span>{selectedReport.id}</span>
+                  <span>•</span>
+                  <span>{selectedReport.period}</span>
+                </div>
+                <h3 id="unit-report-title" className="text-base sm:text-lg font-bold text-white mt-0.5 break-words">
+                  {selectedReport.unit}
+                </h3>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-emerald-50/90">
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-200" />
+                    Phụ trách: {selectedReport.leaderInCharge || 'Lãnh đạo Phòng 1'}
+                  </span>
+                  <span className="font-mono text-[11px] text-emerald-100">
+                    • {selectedReport.submittedAt}
+                  </span>
+                </div>
+              </div>
+              <IconButton
+                onClick={() => setSelectedReport(null)}
+                aria-label="Đóng báo cáo đơn vị"
+                className="text-white/80 hover:text-white hover:bg-white/15 shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </IconButton>
+            </div>
+
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
+              {/* Tóm tắt số liệu đơn vị */}
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-brand-soft border border-brand-border">
+                  <div className="text-[11px] text-brand-ink font-medium">Cuộc thanh tra</div>
+                  <div className="font-mono text-xl sm:text-2xl font-extrabold text-ink tabular-nums mt-0.5">
+                    {selectedReport.inspections}
+                  </div>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-xl bg-surface-subtle border border-line">
+                  <div className="text-[11px] text-ink-muted font-medium">Đơn thư xử lý</div>
+                  <div className="font-mono text-xl sm:text-2xl font-extrabold text-ink tabular-nums mt-0.5">
+                    {selectedReport.petitionsHandled}
+                  </div>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-xl bg-surface-subtle border border-line">
+                  <div className="text-[11px] text-ink-muted font-medium">Đúng hạn</div>
+                  <div className="font-mono text-xl sm:text-2xl font-extrabold text-brand-ink tabular-nums mt-0.5">
+                    {selectedReport.onTimeRate}
+                  </div>
+                </div>
+              </div>
+
+              {/* Nhận xét trọng tâm */}
+              <div className="rounded-xl bg-surface-subtle border border-line p-3.5 text-xs text-ink-secondary leading-relaxed">
+                <span className="font-bold text-ink">Tóm tắt báo cáo: </span>
+                {selectedReport.highlight}
+              </div>
+
+              {/* Danh sách các đầu công việc đang tiến hành */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-sm font-bold text-ink">
+                    Các đầu công việc đang tiến hành ({selectedReport.ongoingTasks?.length || 0})
+                  </h4>
+                </div>
+
+                <div className="space-y-2.5">
+                  {(selectedReport.ongoingTasks || []).map((task) => {
+                    const isOverdue = task.status === 'Quá hạn';
+                    return (
+                      <div
+                        key={task.code}
+                        className={`rounded-xl border p-3.5 space-y-2.5 ${
+                          isOverdue
+                            ? 'bg-danger-soft border-danger-border'
+                            : 'bg-surface border-line'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-[11px] font-bold text-brand-ink">
+                              {task.code}
+                            </span>
+                            <span
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold border ${
+                                isOverdue
+                                  ? 'bg-danger-soft text-danger-strong border-danger-border'
+                                  : 'bg-success-soft text-success-ink border-success-border'
+                              }`}
+                            >
+                              {task.status}
+                            </span>
+                          </div>
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted">
+                            <CalendarClock className="w-3 h-3 text-ink-muted" />
+                            Hạn: {task.deadline}
+                          </span>
+                        </div>
+
+                        <div className="text-[13px] font-semibold text-ink leading-snug">
+                          {task.title}
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs">
+                          <div className="inline-flex items-center gap-1.5 text-ink-secondary">
+                            <UserCheck className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+                            <span className="font-semibold text-ink">{task.officer}</span>
+                            <span className="text-ink-muted">• {task.position}</span>
+                          </div>
+
+                          <div className="flex items-center gap-2 sm:w-44">
+                            <div className="flex-1 h-1.5 bg-surface-muted rounded-full overflow-hidden">
+                              <div
+                                className={`h-full rounded-full ${
+                                  isOverdue ? 'bg-[#B91C1C]' : 'bg-[#0E6E35]'
+                                }`}
+                                style={{ width: `${task.progress}%` }}
+                              />
+                            </div>
+                            <span className="font-mono text-[11px] font-bold text-ink tabular-nums w-9 text-right">
+                              {task.progress}%
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-surface-subtle border-t border-line-subtle flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  hasLeadingIcon
+                  onClick={() => handleExportUnitDoc(selectedReport)}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Xuất Word (.doc)
+                </Button>
+                <Button
+                  variant="outlined"
+                  size="sm"
+                  hasLeadingIcon
+                  onClick={() => handleExportUnitCsv(selectedReport)}
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" />
+                  Xuất Excel (.csv)
+                </Button>
+              </div>
+
+              <Button variant="outlined" size="sm" onClick={() => setSelectedReport(null)}>
+                Đóng
+              </Button>
+            </div>
+          </div>
+        )}
+      </OverlayPortal>
     </div>
   );
 }

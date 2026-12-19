@@ -1,0 +1,157 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-obsidian-800: #0D4D28;
+  --primitive-color-obsidian-850: #083A1E;
+  --primitive-color-obsidian-900: #062814;
+  --primitive-color-obsidian-950: #041A0D;
+  --primitive-color-emerald-50: #EFF6F0;
+  --primitive-color-emerald-100: #D3EAD8;
+  --primitive-color-emerald-200: #C8F2C0;
+  --primitive-color-emerald-300: #A8E89E;
+  --primitive-color-emerald-500: #22A055;
+  --primitive-color-emerald-600: #15803D;
+  --primitive-color-emerald-700: #0E6E35;
+  --primitive-color-emerald-800: #0B5A2C;
+  --primitive-color-emerald-900: #084222;
+  --primitive-color-emerald-950: #063018;
+  --primitive-color-gold-50: #F1F5F2;
+  --primitive-color-gold-200: #D7E1DA;
+  --primitive-color-gold-300: #D4E4D9;
+  --primitive-color-gold-500: #7C9284;
+  --primitive-color-gold-600: #4A5D51;
+  --primitive-color-gold-700: #39463D;
+  --primitive-color-crimson-50: #FDF2F2;
+  --primitive-color-crimson-200: #F1CACA;
+  --primitive-color-crimson-600: #B91C1C;
+  --primitive-color-crimson-700: #9B1C1C;
+  --primitive-color-crimson-800: #7F1D1D;
+  --primitive-color-amber-50: #FFFBEB;
+  --primitive-color-amber-200: #F3DDB2;
+  --primitive-color-amber-500: #C97A1E;
+  --primitive-color-amber-700: #B45309;
+  --primitive-color-amber-800: #9A4D16;
+  --primitive-color-neutral-0: #FFFFFF;
+  --primitive-color-neutral-50: #F7F9F7;
+  --primitive-color-neutral-100: #F2F5F2;
+  --primitive-color-neutral-200: #E5EBE6;
+  --primitive-color-neutral-300: #DCE4DE;
+  --primitive-color-neutral-400: #C4CEC6;
+  --primitive-color-neutral-500: #556359;
+  --primitive-color-neutral-600: #39463D;
+  --primitive-color-neutral-900: #101913;
+  --primitive-font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --primitive-font-display: 'IBM Plex Serif', Georgia, Cambria, 'Times New Roman', serif;
+  --primitive-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --primitive-radius-xs: 0.375rem;
+  --primitive-radius-sm: 0.5rem;
+  --primitive-radius-md: 0.75rem;
+  --primitive-radius-lg: 1rem;
+  --primitive-radius-xl: 1.25rem;
+  --primitive-radius-full: 9999px;
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-5: 1.25rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-shadow-xs: 0 1px 2px rgba(6, 40, 20, 0.05);
+  --primitive-shadow-card: 0 1px 2px rgba(6, 40, 20, 0.04), 0 8px 24px -6px rgba(6, 40, 20, 0.05);
+  --primitive-shadow-card-hover: 0 4px 10px -2px rgba(6, 40, 20, 0.06), 0 18px 36px -10px rgba(6, 40, 20, 0.09);
+  --primitive-shadow-command: 0 16px 40px -14px rgba(4, 26, 13, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --primitive-shadow-popover: 0 22px 52px -10px rgba(4, 26, 13, 0.24), 0 6px 16px -4px rgba(4, 26, 13, 0.08);
+  --primitive-motion-fast: 150ms;
+  --primitive-motion-normal: 220ms;
+  --primitive-motion-slow: 340ms;
+  --primitive-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --primitive-motion-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-canvas: #F2F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F7F9F7;
+  --color-surface-muted: #E5EBE6;
+  --color-surface-command: #062814;
+  --color-ink: #101913;
+  --color-ink-secondary: #39463D;
+  --color-ink-muted: #556359;
+  --color-border: #DCE4DE;
+  --color-border-subtle: #E5EBE6;
+  --color-border-strong: #C4CEC6;
+  --color-primary: #0E6E35;
+  --color-primary-hover: #0B5A2C;
+  --color-primary-text: #0E6E35;
+  --color-primary-soft: #EFF6F0;
+  --color-primary-border: #D3EAD8;
+  --color-accent-gold: #4A5D51;
+  --color-accent-gold-light: #D4E4D9;
+  --color-accent-gold-soft: #F1F5F2;
+  --color-danger: #B91C1C;
+  --color-danger-strong: #9B1C1C;
+  --color-danger-soft: #FDF2F2;
+  --color-danger-border: #F1CACA;
+  --color-warning: #B45309;
+  --color-warning-soft: #FFFBEB;
+  --color-warning-border: #F3DDB2;
+  --color-success: #0E6E35;
+  --color-success-soft: #EFF6F0;
+  --color-focus-ring: rgba(14, 110, 53, 0.36);
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-radius: 0.5rem;
+  --button-primary-bg: #0E6E35;
+  --button-primary-hover: #0B5A2C;
+  --button-focus-ring: rgba(14, 110, 53, 0.36);
+  --card-bg: #FFFFFF;
+  --card-border: #DCE4DE;
+  --card-radius: 1rem;
+  --card-shadow: 0 1px 2px rgba(6, 40, 20, 0.04), 0 8px 24px -6px rgba(6, 40, 20, 0.05);
+  --sidebar-bg: #062814;
+  --sidebar-width: 15.5rem;
+  --sidebar-width-collapsed: 4.5rem;
+  --topbar-height: 3.75rem;
+}
+
+/* === DARK MODE (Layered obsidian-forest elevation, WCAG AA contrast, zero neon) === */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0C120E;
+  --color-surface: #141D17;
+  --color-surface-subtle: #1A251E;
+  --color-surface-muted: #223027;
+  --color-surface-command: #071A10;
+  --color-ink: #EDF3EF;
+  --color-ink-secondary: #B8C8BE;
+  --color-ink-muted: #8A9F92;
+  --color-border: #27382D;
+  --color-border-subtle: #1E2C23;
+  --color-border-strong: #374E3F;
+  --color-primary: #1E7E46;
+  --color-primary-hover: #249151;
+  --color-primary-text: #7FD19B;
+  --color-primary-soft: #132C1E;
+  --color-primary-border: #234D34;
+  --color-accent-gold: #8CA696;
+  --color-accent-gold-light: #DCE9E0;
+  --color-accent-gold-soft: #1C2A21;
+  --color-danger: #E06C65;
+  --color-danger-strong: #F29A94;
+  --color-danger-soft: #2D1817;
+  --color-danger-border: #552926;
+  --color-warning: #D89A48;
+  --color-warning-soft: #2A2114;
+  --color-warning-border: #523E1E;
+  --color-success: #1E7E46;
+  --color-success-soft: #132C1E;
+  --color-focus-ring: rgba(127, 209, 155, 0.42);
+  --card-bg: #141D17;
+  --card-border: #27382D;
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+}

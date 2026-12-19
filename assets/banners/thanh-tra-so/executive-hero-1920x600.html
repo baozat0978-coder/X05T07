@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Banner — Thanh tra số Website Hero (1920×600)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #060C0B; display: grid; place-items: center; min-height: 100vh; font-family: 'IBM Plex Sans', sans-serif; }
+      .banner {
+        position: relative;
+        width: 1920px;
+        height: 600px;
+        overflow: hidden;
+        color: #FFFFFF;
+        background:
+          radial-gradient(circle at 86% 18%, rgba(20, 114, 107, 0.42), transparent 44%),
+          radial-gradient(circle at 76% 84%, rgba(201, 162, 39, 0.14), transparent 36%),
+          linear-gradient(135deg, #081210 0%, #0D1B18 48%, #0E3A30 100%);
+      }
+      .grid-layer {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(229, 199, 107, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(229, 199, 107, 0.055) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(ellipse at 72% 45%, #000 10%, transparent 72%);
+      }
+      .frame {
+        position: absolute;
+        inset: 28px;
+        border: 1px solid rgba(229, 199, 107, 0.22);
+        pointer-events: none;
+      }
+      .arcs {
+        position: absolute;
+        right: -120px;
+        top: -160px;
+        width: 920px;
+        height: 920px;
+        border-radius: 50%;
+        border: 1px solid rgba(229, 199, 107, 0.16);
+      }
+      .arcs::before, .arcs::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(110, 231, 183, 0.12);
+      }
+      .arcs::before { inset: 120px; }
+      .arcs::after { inset: 240px; border-color: rgba(229, 199, 107, 0.24); }
+      .safe-zone {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        padding: 76px 144px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .brand-row img { width: 52px; height: 64px; object-fit: contain; }
+      .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 0.16em; }
+      .brand-sub { font-size: 16px; color: #C7D7D3; margin-top: 2px; }
+      .body-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 48px;
+      }
+      h1 {
+        font-family: 'IBM Plex Serif', Georgia, serif;
+        font-size: 62px;
+        line-height: 1.12;
+        font-weight: 600;
+        max-width: 1120px;
+      }
+      h1 em { color: #E5C76B; font-style: italic; font-weight: 500; }
+      .sub {
+        margin-top: 20px;
+        font-size: 20px;
+        line-height: 1.5;
+        color: #D2DFDB;
+        max-width: 780px;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        padding: 0 34px;
+        border-radius: 8px;
+        background: #E5C76B;
+        color: #081210;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="banner" aria-label="Banner Thanh tra số">
+      <div class="grid-layer"></div>
+      <div class="arcs"></div>
+      <div class="frame"></div>
+      <div class="safe-zone">
+        <div class="brand-row">
+          <img src="../../../src/assets/logo-thanhtra.png" alt="Biểu trưng Thanh tra Bộ Công an" />
+          <div>
+            <div class="brand-title">THANH TRA SỐ</div>
+            <div class="brand-sub">Phòng 1 • Tổng hợp — Thanh tra Bộ Công an</div>
+          </div>
+        </div>
+        <div class="body-row">
+          <div>
+            <h1>Kỷ cương từ sự minh bạch,<br /><em>Chủ động trước mọi rủi ro.</em></h1>
+            <p class="sub">Không gian điều hành tập trung — chống chồng chéo, báo cáo tuần và đôn đốc kết luận hậu thanh tra.</p>
+          </div>
+          <a class="cta" href="#login">Truy cập điều hành →</a>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

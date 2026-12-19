@@ -36,6 +36,13 @@ export const kpiStats = [
   },
 ];
 
+export const DEFAULT_TARGET_UNITS = [
+  'Công an tỉnh M',
+  'Cơ sở Đào tạo K',
+  'Đơn vị Hậu cần – Kỹ thuật B',
+  'Cục Nghiệp vụ C',
+];
+
 export const riskUnits = [
   {
     id: 'RU-01',
@@ -184,6 +191,7 @@ export const unitReports = [
   {
     id: 'BC-01',
     unit: 'Phòng 2 – Thanh tra Giải quyết KNTC',
+    leaderInCharge: 'Thượng tá Hoàng Văn Hải — Phó Trưởng phòng 1',
     period: 'Tuần 49 / 2026',
     submittedAt: '05/12/2026 09:15',
     status: 'Đã nộp',
@@ -191,10 +199,40 @@ export const unitReports = [
     petitionsHandled: 28,
     onTimeRate: '92%',
     highlight: 'Tiếp nhận 30 đơn mới, giải quyết dứt điểm 28 đơn; nổi lên nhóm đơn kiến nghị về quy trình xử phạt hành chính.',
+    ongoingTasks: [
+      {
+        code: 'CV-P2-01',
+        title: 'Thẩm tra xác minh 02 đơn khiếu nại quyết định xử phạt hành chính',
+        officer: 'Thiếu tá Lê Quốc Tuấn',
+        position: 'Thanh tra viên chính',
+        deadline: '19/12/2026',
+        progress: 80,
+        status: 'Đang tiến hành',
+      },
+      {
+        code: 'CV-P2-02',
+        title: 'Tổng hợp báo cáo tiếp công dân định kỳ tháng 12/2026',
+        officer: 'Đại úy Nguyễn Minh Tâm',
+        position: 'Cán bộ tổng hợp',
+        deadline: '22/12/2026',
+        progress: 65,
+        status: 'Đang tiến hành',
+      },
+      {
+        code: 'CV-P2-03',
+        title: 'Đôn đốc giải quyết dứt điểm vụ việc tồn đọng tại Công an tỉnh M',
+        officer: 'Trung tá Vũ Đức Thành',
+        position: 'Phó Đội trưởng',
+        deadline: '15/12/2026',
+        progress: 90,
+        status: 'Quá hạn',
+      },
+    ],
   },
   {
     id: 'BC-02',
     unit: 'Phòng 3 – Thanh tra Chuyên ngành & ANTT',
+    leaderInCharge: 'Thượng tá Trần Minh Đức — Trưởng phòng 1',
     period: 'Tuần 49 / 2026',
     submittedAt: '05/12/2026 10:40',
     status: 'Đã nộp',
@@ -202,10 +240,31 @@ export const unitReports = [
     petitionsHandled: 6,
     onTimeRate: '100%',
     highlight: 'Tập trung kiểm tra an toàn thông tin và bảo mật dữ liệu tại 02 đơn vị kỹ thuật; chưa phát hiện sai phạm nghiêm trọng.',
+    ongoingTasks: [
+      {
+        code: 'CV-P3-01',
+        title: 'Thanh tra chuyên đề an toàn thông tin tại Cục Nghiệp vụ C',
+        officer: 'Đại úy Lê Hoàng Nam',
+        position: 'Thanh tra viên chuyên ngành',
+        deadline: '24/12/2026',
+        progress: 75,
+        status: 'Đang tiến hành',
+      },
+      {
+        code: 'CV-P3-02',
+        title: 'Kiểm tra bảo mật dữ liệu dân cư tại Cơ sở Đào tạo K',
+        officer: 'Trung tá Phạm Anh Dũng',
+        position: 'Trưởng đoàn thanh tra',
+        deadline: '30/12/2026',
+        progress: 50,
+        status: 'Đang tiến hành',
+      },
+    ],
   },
   {
     id: 'BC-03',
     unit: 'Phòng 4 – Thanh tra Hành chính & Nội bộ',
+    leaderInCharge: 'Thượng tá Hoàng Văn Hải — Phó Trưởng phòng 1',
     period: 'Tuần 49 / 2026',
     submittedAt: '05/12/2026 14:20',
     status: 'Đã nộp',
@@ -213,10 +272,31 @@ export const unitReports = [
     petitionsHandled: 4,
     onTimeRate: '88%',
     highlight: 'Đang hoàn thiện dự thảo kết luận về quản lý tài sản công; kiến nghị sửa 01 quy trình kiểm kê định kỳ.',
+    ongoingTasks: [
+      {
+        code: 'CV-P4-01',
+        title: 'Hoàn thiện dự thảo kết luận quản lý tài sản công tại Đơn vị Hậu cần B',
+        officer: 'Thiếu tá Đỗ Thị Lan',
+        position: 'Thanh tra viên chính',
+        deadline: '18/12/2026',
+        progress: 92,
+        status: 'Đang tiến hành',
+      },
+      {
+        code: 'CV-P4-02',
+        title: 'Rà soát quy trình kiểm kê trang thiết bị định kỳ Quý IV',
+        officer: 'Đại úy Trần Văn Bình',
+        position: 'Cán bộ nghiệp vụ',
+        deadline: '26/12/2026',
+        progress: 45,
+        status: 'Đang tiến hành',
+      },
+    ],
   },
   {
     id: 'BC-04',
     unit: 'Thanh tra Công an tỉnh M',
+    leaderInCharge: 'Thượng tá Trần Minh Đức — Trưởng phòng 1',
     period: 'Tuần 49 / 2026',
     submittedAt: 'Chưa nộp (Hạn 16:00)',
     status: 'Chờ nộp',
@@ -224,6 +304,26 @@ export const unitReports = [
     petitionsHandled: 12,
     onTimeRate: '75%',
     highlight: 'Số liệu trích xuất tạm thời từ cổng tiếp dân cho thấy có 02 vụ việc tồn đọng cần đôn đốc.',
+    ongoingTasks: [
+      {
+        code: 'CV-CATM-01',
+        title: 'Chốt số liệu báo cáo Tuần 49 & giải trình 02 vụ việc tồn đọng',
+        officer: 'Trung tá Nguyễn Hải Đăng',
+        position: 'Phó Chánh Thanh tra tỉnh',
+        deadline: '14/12/2026',
+        progress: 60,
+        status: 'Quá hạn',
+      },
+      {
+        code: 'CV-CATM-02',
+        title: 'Khắc phục kiến nghị KL-101 về công tác tiếp công dân cấp cơ sở',
+        officer: 'Thiếu tá Bùi Văn Hùng',
+        position: 'Đội trưởng Tổng hợp',
+        deadline: '21/12/2026',
+        progress: 70,
+        status: 'Đang tiến hành',
+      },
+    ],
   },
 ];
 
@@ -257,5 +357,589 @@ export const legalDocuments = [
     tags: ['60 năm Thanh tra CAND', 'Phòng 1/X05', 'Thi đua tuyên truyền'],
     summary:
       'Phòng 1/X05 là đầu mối tiếp nhận bài dự thi cấp Bộ (trước ngày 30/01/2027), phối hợp tổ chức chấm thi và tổng kết trao giải kỷ niệm 60 năm (28/5/1967 - 28/5/2027).',
+  },
+];
+
+// 1. Lịch Trực ban & Lãnh đạo trực chỉ huy (100% dữ liệu giả lập)
+export const dutyRosterWeek = [
+  {
+    id: 'TRUC-T2',
+    dayLabel: 'Thứ Hai',
+    date: '07/12/2026',
+    isToday: true,
+    commander: {
+      name: 'Đại tá Nguyễn Minh Quân (Mô phỏng)',
+      title: 'Phó Chánh Thanh tra Bộ',
+    },
+    dutyOfficer: {
+      name: 'Thiếu tá Nguyễn Văn An',
+      title: 'Cán bộ trực ban Phòng 1 (Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 07/12 – 07:30 ngày 08/12/2026 (24/24h)',
+    phone: '069.234.1001 — Máy lẻ: 1101 (Giả lập)',
+    handoverNote:
+      'Theo dõi tiến độ nộp báo cáo Tuần 49 của Thanh tra Công an tỉnh M (hạn 16:00); tiếp nhận công văn hỏa tốc đôn đốc KL-101 và rà soát lịch họp giao ban sáng thứ Ba.',
+  },
+  {
+    id: 'TRUC-T3',
+    dayLabel: 'Thứ Ba',
+    date: '08/12/2026',
+    isToday: false,
+    commander: {
+      name: 'Thượng tá Trần Minh Đức (Mô phỏng)',
+      title: 'Trưởng phòng 1 (Tổng hợp)',
+    },
+    dutyOfficer: {
+      name: 'Đại úy Phạm Thu Hà (Mô phỏng)',
+      title: 'Cán bộ trực ban Phòng 1 (Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 08/12 – 07:30 ngày 09/12/2026 (24/24h)',
+    phone: '069.234.1002 — Máy lẻ: 1102 (Giả lập)',
+    handoverNote:
+      'Chuẩn bị tài liệu phục vụ cuộc họp giao ban Lãnh đạo Thanh tra Bộ; tổng hợp danh sách bài dự thi 60 năm Thanh tra CAND đợt 1.',
+  },
+  {
+    id: 'TRUC-T4',
+    dayLabel: 'Thứ Tư',
+    date: '09/12/2026',
+    isToday: false,
+    commander: {
+      name: 'Đại tá Lê Quốc Bảo (Mô phỏng)',
+      title: 'Phó Chánh Thanh tra Bộ',
+    },
+    dutyOfficer: {
+      name: 'Trung tá Vũ Đức Thành (Mô phỏng)',
+      title: 'Cán bộ trực ban Phòng 1 (Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 09/12 – 07:30 ngày 10/12/2026 (24/24h)',
+    phone: '069.234.1003 — Máy lẻ: 1103 (Giả lập)',
+    handoverNote:
+      'Kiểm tra tình trạng trùng lịch đoàn kiểm tra tại Cơ sở Đào tạo K; đôn đốc hồ sơ minh chứng khắc phục KL-102 trước hạn 10/12.',
+  },
+  {
+    id: 'TRUC-T5',
+    dayLabel: 'Thứ Năm',
+    date: '10/12/2026',
+    isToday: false,
+    commander: {
+      name: 'Thượng tá Trần Minh Đức (Mô phỏng)',
+      title: 'Trưởng phòng 1 (Tổng hợp)',
+    },
+    dutyOfficer: {
+      name: 'Đại úy Lê Hoàng Nam',
+      title: 'Cán bộ trực ban Phòng 1 (Tổ CNTT & Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 10/12 – 07:30 ngày 11/12/2026 (24/24h)',
+    phone: '069.234.1004 — Máy lẻ: 1104 (Giả lập)',
+    handoverNote:
+      'Rà soát vận hành hệ thống số hóa báo cáo tuần; phối hợp Phòng 2 cập nhật kết quả tiếp công dân đầu tháng 12/2026.',
+  },
+  {
+    id: 'TRUC-T6',
+    dayLabel: 'Thứ Sáu',
+    date: '11/12/2026',
+    isToday: false,
+    commander: {
+      name: 'Đại tá Nguyễn Minh Quân (Mô phỏng)',
+      title: 'Phó Chánh Thanh tra Bộ',
+    },
+    dutyOfficer: {
+      name: 'Thiếu tá Nguyễn Văn An',
+      title: 'Cán bộ trực ban Phòng 1 (Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 11/12 – 07:30 ngày 12/12/2026 (24/24h)',
+    phone: '069.234.1001 — Máy lẻ: 1101 (Giả lập)',
+    handoverNote:
+      'Chốt số liệu báo cáo tuần 50 và trình ký phát hành văn bản tổng hợp gửi các đơn vị trực thuộc trước 16:30.',
+  },
+  {
+    id: 'TRUC-T7',
+    dayLabel: 'Thứ Bảy',
+    date: '12/12/2026',
+    isToday: false,
+    commander: {
+      name: 'Thượng tá Hoàng Văn Hải (Mô phỏng)',
+      title: 'Phó Trưởng phòng 1 (Tổng hợp)',
+    },
+    dutyOfficer: {
+      name: 'Thượng úy Đỗ Minh Tuấn (Mô phỏng)',
+      title: 'Cán bộ trực ban Phòng 1 (Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 12/12 – 07:30 ngày 13/12/2026 (24/24h)',
+    phone: '069.234.1005 — Máy lẻ: 1105 (Giả lập)',
+    handoverNote:
+      'Trực sẵn sàng tiếp nhận thông tin đột xuất, đơn thư khẩn và đảm bảo thông tin liên lạc thông suốt cuối tuần.',
+  },
+  {
+    id: 'TRUC-CN',
+    dayLabel: 'Chủ Nhật',
+    date: '13/12/2026',
+    isToday: false,
+    commander: {
+      name: 'Đại tá Lê Quốc Bảo (Mô phỏng)',
+      title: 'Phó Chánh Thanh tra Bộ',
+    },
+    dutyOfficer: {
+      name: 'Đại úy Phạm Thu Hà (Mô phỏng)',
+      title: 'Cán bộ trực ban Phòng 1 (Tổng hợp)',
+    },
+    shiftTime: '07:30 ngày 13/12 – 07:30 ngày 14/12/2026 (24/24h)',
+    phone: '069.234.1002 — Máy lẻ: 1102 (Giả lập)',
+    handoverNote:
+      'Tổng hợp tình hình trực ban cả tuần, bàn giao sổ trực và danh mục việc trọng tâm cho ca trực sáng Thứ Hai.',
+  },
+];
+
+// Danh sách Đơn vị & Cán bộ giả lập dùng cho phân công và lọc
+export const UNIT_OPTIONS = [
+  'Phòng 1 (Tổng hợp)',
+  'Phòng 2',
+  'Phòng 3',
+  'Phòng 4',
+  'Tổ Thư ký',
+  'Tổ CNTT & Chuyển đổi số',
+];
+
+export const OFFICER_OPTIONS = [
+  { name: 'Thiếu tá Nguyễn Văn An', position: 'Cán bộ tổng hợp — Phòng 1' },
+  { name: 'Thượng tá Trần Minh Đức', position: 'Trưởng phòng 1' },
+  { name: 'Thượng tá Hoàng Văn Hải', position: 'Phó Trưởng phòng 1' },
+  { name: 'Đại úy Lê Hoàng Nam', position: 'Cán bộ CNTT & Chuyển đổi số' },
+  { name: 'Trung tá Vũ Đức Thành', position: 'Thanh tra viên chính — Phòng 1' },
+  { name: 'Đại úy Phạm Thu Hà', position: 'Cán bộ Tổ Thư ký' },
+];
+
+export const SUPERVISOR_OPTIONS = [
+  { name: 'Thượng tá Trần Minh Đức', role: 'Trưởng phòng 1' },
+  { name: 'Thượng tá Hoàng Văn Hải', role: 'Phó Trưởng phòng 1' },
+];
+
+// 2, 3, 4. Bảng tin chung Phòng 1 — Thông báo điều hành & Đầu việc gắn văn bản, đơn vị, cán bộ, chức vụ & lãnh đạo phụ trách
+export const initialBulletinTasks = [
+  {
+    id: 'BT-001',
+    title: 'Đôn đốc thực hiện Kết luận KL-101 và báo cáo giải trình bổ sung tại Công an tỉnh M',
+    content:
+      'Phối hợp rà soát biên bản đối thoại đối với 05 vụ việc khiếu nại tồn đọng, tổng hợp báo cáo Lãnh đạo Thanh tra Bộ trước thời hạn quy định.',
+    priority: 'Khẩn',
+    status: 'Đang thực hiện',
+    createdAt: '07/12/2026 08:15',
+    deadline: '14/12/2026',
+    leadUnit: 'Phòng 1 (Tổng hợp)',
+    assignee: 'Thiếu tá Nguyễn Văn An',
+    assigneePosition: 'Cán bộ tổng hợp — Phòng 1',
+    supervisor: 'Thượng tá Trần Minh Đức',
+    supervisorRole: 'Trưởng phòng 1',
+    coordinatingUnits: 'Phòng 2, Thanh tra Công an tỉnh M',
+    document: {
+      code: 'CV số 125/X05-P1 (Mô phỏng)',
+      issueDate: '06/12/2026',
+      issuer: 'Thanh tra Bộ (Phòng 1 tham mưu)',
+      abstract:
+        'Về việc đôn đốc thực hiện dứt điểm kiến nghị hậu thanh tra quá hạn tại Công an tỉnh M',
+      summary:
+        'Yêu cầu đơn vị khẩn trương hoàn thiện hồ sơ minh chứng, bổ sung biên bản đối thoại trực tiếp với công dân và gửi báo cáo kết quả về Phòng 1/X05 trước 16:00 ngày 14/12/2026 để tổng hợp báo cáo Lãnh đạo Bộ.',
+      attachments: [
+        { name: 'CV_125_X05_P1_DonDoc_MoPhong.pdf', size: '420 KB', type: 'PDF' },
+        { name: 'PhuLuc_DanhMuc_KienNghi_KL101.xlsx', size: '118 KB', type: 'XLSX' },
+      ],
+    },
+  },
+  {
+    id: 'BT-002',
+    title: 'Triển khai tiếp nhận bài dự thi "Tìm hiểu 60 năm Ngày truyền thống Thanh tra CAND"',
+    content:
+      'Lập sổ theo dõi điện tử, phân loại bài dự thi từ Công an các đơn vị, địa phương và chuẩn bị phương án thành lập Tổ thư ký chấm sơ khảo.',
+    priority: 'Quan trọng',
+    status: 'Đang thực hiện',
+    createdAt: '06/12/2026 14:30',
+    deadline: '25/12/2026',
+    leadUnit: 'Tổ Thư ký',
+    assignee: 'Đại úy Phạm Thu Hà',
+    assigneePosition: 'Cán bộ Tổ Thư ký',
+    supervisor: 'Thượng tá Hoàng Văn Hải',
+    supervisorRole: 'Phó Trưởng phòng 1',
+    coordinatingUnits: 'Phòng 1 (Tổng hợp), Phòng 4, Công an các địa phương',
+    document: {
+      code: 'KH số 947/KH-BCA-X05',
+      issueDate: '20/11/2026',
+      issuer: 'Bộ Công an',
+      abstract:
+        'Kế hoạch tổ chức Cuộc thi viết "Tìm hiểu 60 năm Ngày truyền thống của lực lượng Thanh tra CAND"',
+      summary:
+        'Phòng 1/X05 chủ trì tham mưu, Tổ Thư ký là đầu mối tiếp nhận bài dự thi cấp Bộ trước ngày 30/01/2027; tổng hợp số lượng hàng tuần và báo cáo tiến độ phát động phong trào thi đua hướng tới kỷ niệm 28/5/1967 - 28/5/2027.',
+      attachments: [
+        { name: 'KH_947_KH_BCA_X05_60Nam.pdf', size: '1,25 MB', type: 'PDF' },
+        { name: 'TheLe_CuocThi_60Nam_X05.docx', size: '245 KB', type: 'DOCX' },
+      ],
+    },
+  },
+  {
+    id: 'BT-003',
+    title: 'Điều phối chống chồng chéo lịch kiểm tra tại Cơ sở Đào tạo K (Quý IV/2026)',
+    content:
+      'Làm việc với Đoàn Kiểm tra Điều lệnh để thống nhất khung thời gian kiểm tra, tránh trùng lặp thời điểm với kế hoạch KH-2026-02 của Phòng 3.',
+    priority: 'Khẩn',
+    status: 'Chưa xử lý',
+    createdAt: '07/12/2026 09:00',
+    deadline: '15/12/2026',
+    leadUnit: 'Phòng 1 (Tổng hợp)',
+    assignee: 'Trung tá Vũ Đức Thành',
+    assigneePosition: 'Thanh tra viên chính — Phòng 1',
+    supervisor: 'Thượng tá Hoàng Văn Hải',
+    supervisorRole: 'Phó Trưởng phòng 1',
+    coordinatingUnits: 'Phòng 3, Cơ sở Đào tạo K',
+    document: {
+      code: 'TB số 48/TB-X05-P1 (Mô phỏng)',
+      issueDate: '07/12/2026',
+      issuer: 'Thanh tra Bộ — Phòng 1',
+      abstract:
+        'Thông báo kết luận rà soát trùng lịch thanh tra, kiểm tra đối với các đơn vị thuộc Bộ',
+      summary:
+        'Thực hiện tinh thần Nghị quyết 32-NQ/TW về giảm chồng chéo trong hoạt động thanh tra, kiểm tra; giao Phòng 1 chủ trì điều chỉnh lịch KH-2026-02 sang khung 23/12 - 30/12/2026 hoặc đề xuất ghép đoàn kiểm tra liên ngành.',
+      attachments: [
+        { name: 'TB_48_DieuPhoi_ChongTrung_MoPhong.pdf', size: '310 KB', type: 'PDF' },
+      ],
+    },
+  },
+  {
+    id: 'BT-004',
+    title: 'Tổng hợp số liệu báo cáo tuần 49/2026 và kiểm chứng số liệu đầu vào AI',
+    content:
+      'Thu thập biểu mẫu trực tuyến của Phòng 2, Phòng 3, Phòng 4 và Thanh tra Công an tỉnh M; đối chiếu số liệu gốc trước khi trình Lãnh đạo ký duyệt.',
+    priority: 'Định kỳ',
+    status: 'Đang thực hiện',
+    createdAt: '05/12/2026 16:00',
+    deadline: '20/12/2026',
+    leadUnit: 'Phòng 1 (Tổng hợp)',
+    assignee: 'Thiếu tá Nguyễn Văn An',
+    assigneePosition: 'Cán bộ tổng hợp — Phòng 1',
+    supervisor: 'Thượng tá Trần Minh Đức',
+    supervisorRole: 'Trưởng phòng 1',
+    coordinatingUnits: 'Phòng 2, Phòng 3, Phòng 4',
+    document: {
+      code: 'CV số 209/X05-P1 (Mô phỏng)',
+      issueDate: '01/12/2026',
+      issuer: 'Thanh tra Bộ (Phòng 1)',
+      abstract:
+        'Hướng dẫn chế độ báo cáo tuần trực tuyến và quy trình kiểm chứng nguồn dữ liệu tổng hợp',
+      summary:
+        'Quy định thời hạn chốt số liệu định kỳ vào 16:00 thứ Sáu hàng tuần; mọi bản tổng hợp hỗ trợ bởi công cụ phân tích phải được cán bộ Phòng 1 kiểm chứng đối khớp hồ sơ gốc trước khi trình Lãnh đạo phê duyệt.',
+      attachments: [
+        { name: 'CV_209_CheDo_BaoCaoTuan_MoPhong.pdf', size: '512 KB', type: 'PDF' },
+        { name: 'BieuMau_BaoCaoTuan_P1.xlsx', size: '94 KB', type: 'XLSX' },
+      ],
+    },
+  },
+  {
+    id: 'BT-005',
+    title: 'Nâng cấp phân quyền và kiểm tra an toàn dữ liệu kho lưu trữ số Phòng 1',
+    content:
+      'Rà soát nhật ký truy cập tháng 12, bổ sung danh mục phân loại tài liệu thư viện số và kiểm tra tính toàn vẹn dữ liệu giả lập phục vụ báo cáo.',
+    priority: 'Quan trọng',
+    status: 'Chưa xử lý',
+    createdAt: '06/12/2026 10:20',
+    deadline: '22/12/2026',
+    leadUnit: 'Tổ CNTT & Chuyển đổi số',
+    assignee: 'Đại úy Lê Hoàng Nam',
+    assigneePosition: 'Cán bộ CNTT & Chuyển đổi số',
+    supervisor: 'Thượng tá Trần Minh Đức',
+    supervisorRole: 'Trưởng phòng 1',
+    coordinatingUnits: 'Phòng 1 (Tổng hợp)',
+    document: {
+      code: 'KH số 112/KH-X05 (Mô phỏng)',
+      issueDate: '28/11/2026',
+      issuer: 'Thanh tra Bộ (X05)',
+      abstract:
+        'Kế hoạch chuyển đổi số và chuẩn hóa kho dữ liệu dùng chung phân hệ Phòng 1 giai đoạn 2026–2027',
+      summary:
+        'Triển khai số hóa quy trình tham mưu tổng hợp, đồng bộ hóa danh mục văn bản thể chế và áp dụng cơ chế kiểm soát phân quyền theo vai trò (RBAC) bảo đảm an toàn thông tin trong môi trường công vụ.',
+      attachments: [
+        { name: 'KH_112_ChuyenDoiSo_X05_MoPhong.pdf', size: '860 KB', type: 'PDF' },
+      ],
+    },
+  },
+  {
+    id: 'BT-006',
+    title: 'Hoàn tất tổng kết chuyên đề giải quyết đơn thư khiếu nại, tố cáo tháng 11/2026',
+    content:
+      'Đã hoàn thành đối soát 38 hồ sơ đơn thư chuyển từ các Phòng nghiệp vụ và lưu trữ bản điện tử vào kho báo cáo mẫu Phòng 1.',
+    priority: 'Định kỳ',
+    status: 'Hoàn thành',
+    createdAt: '03/12/2026 09:30',
+    deadline: '05/12/2026',
+    leadUnit: 'Phòng 2',
+    assignee: 'Trung tá Vũ Đức Thành',
+    assigneePosition: 'Thanh tra viên chính — Phòng 1',
+    supervisor: 'Thượng tá Hoàng Văn Hải',
+    supervisorRole: 'Phó Trưởng phòng 1',
+    coordinatingUnits: 'Phòng 1 (Tổng hợp), Tổ Thư ký',
+    document: {
+      code: 'BC số 315/BC-X05-P1 (Mô phỏng)',
+      issueDate: '05/12/2026',
+      issuer: 'Phòng 1 — Thanh tra Bộ',
+      abstract:
+        'Báo cáo tổng kết công tác tiếp công dân và giải quyết đơn thư khiếu nại, tố cáo tháng 11/2026',
+      summary:
+        'Tổng hợp tình hình tiếp nhận, phân loại và xử lý đơn thư toàn lực lượng trong tháng 11/2026; đánh giá tỷ lệ giải quyết đúng hạn đạt 92% và đề xuất nhóm giải pháp phòng ngừa đơn thư vượt cấp.',
+      attachments: [
+        { name: 'BC_315_TongKet_KNTC_T11_MoPhong.pdf', size: '675 KB', type: 'PDF' },
+        { name: 'BangSoLieu_KNTC_T11.xlsx', size: '152 KB', type: 'XLSX' },
+      ],
+    },
+  },
+];
+
+// 5. Danh mục & Tài liệu cho "Thư viện & Kho lưu trữ số Phòng 1" (100% giả lập/công khai)
+export const LIBRARY_CATEGORIES = [
+  { id: 'all', label: 'Tất cả tài liệu' },
+  { id: 'legal', label: 'Văn bản pháp luật & Chỉ đạo' },
+  { id: 'plans', label: 'Kế hoạch & Báo cáo mẫu' },
+  { id: 'events', label: 'Hồ sơ Hội nghị - Tập huấn - Thi đua' },
+  { id: 'forms', label: 'Biểu mẫu nghiệp vụ Phòng 1' },
+];
+
+export const initialLibraryDocs = [
+  {
+    id: 'LIB-01',
+    code: 'Nghị quyết số 32-NQ/TW',
+    date: '06/11/2026',
+    year: '2026',
+    issuer: 'Bộ Chính trị',
+    category: 'legal',
+    title: 'Về đổi mới công tác thanh tra đáp ứng yêu cầu phát triển đất nước trong giai đoạn mới',
+    summary:
+      'Đổi mới căn bản công tác thanh tra dựa trên dữ liệu và quản trị rủi ro; số hóa toàn bộ chu trình thanh tra; lấy chất lượng kết luận và kết quả thực hiện làm thước đo; ứng dụng AI có kiểm soát.',
+    keyPoints: [
+      'Chuyển từ thanh tra bị động sang quản trị rủi ro và cảnh báo sớm dựa trên dữ liệu.',
+      'Chống chồng chéo, trùng lặp giữa các cơ quan thanh tra, kiểm tra, kiểm toán.',
+      'Lấy tỷ lệ thực hiện kết luận, kiến nghị sau thanh tra làm tiêu chí đánh giá hiệu quả.',
+    ],
+    tags: ['Thanh tra số', 'Quản trị rủi ro', 'AI có kiểm soát', 'Hậu thanh tra'],
+    fileName: 'NQ_32_NQTW_DoiMoiThanhTra.pdf',
+    fileSize: '1,4 MB',
+    fileType: 'PDF',
+    archivedBy: 'Thượng tá Trần Minh Đức',
+  },
+  {
+    id: 'LIB-02',
+    code: 'Nghị định số 273/2025/NĐ-CP',
+    date: '16/10/2025',
+    year: '2025',
+    issuer: 'Chính phủ',
+    category: 'legal',
+    title: 'Quy định về tổ chức và hoạt động thanh tra Công an nhân dân',
+    summary:
+      'Thay thế NĐ 164/2024/NĐ-CP; quy định hệ thống tổ chức Thanh tra Bộ, Thanh tra Công an cấp tỉnh và một số Cục chuyên ngành; tinh gọn đầu mối theo mô hình tổ chức mới.',
+    keyPoints: [
+      'Xác định rõ chức năng tham mưu, tổng hợp của Phòng 1 thuộc Thanh tra Bộ.',
+      'Quy định thẩm quyền thanh tra hành chính và thanh tra chuyên ngành trong CAND.',
+      'Chuẩn hóa cơ chế phối hợp giữa Thanh tra tỉnh và Công an cấp cơ sở.',
+    ],
+    tags: ['Tổ chức bộ máy', 'Thẩm quyền thanh tra', 'CAND'],
+    fileName: 'ND_273_2025_NDCP_ThanhTraCAND.pdf',
+    fileSize: '2,1 MB',
+    fileType: 'PDF',
+    archivedBy: 'Thiếu tá Nguyễn Văn An',
+  },
+  {
+    id: 'LIB-03',
+    code: 'Luật Thanh tra số 11/2022/QH15 (Sửa đổi 2025 - Mô phỏng)',
+    date: '18/05/2025',
+    year: '2025',
+    issuer: 'Quốc hội',
+    category: 'legal',
+    title: 'Văn bản hợp nhất khung pháp lý về trình tự, thủ tục thanh tra và theo dõi sau thanh tra',
+    summary:
+      'Tài liệu tra cứu chuẩn hóa trình tự lập kế hoạch, ban hành kết luận thanh tra, công khai kết luận và cơ chế đôn đốc, kiểm tra việc thực hiện kết luận thanh tra.',
+    keyPoints: [
+      'Quy định thời hạn xây dựng, phê duyệt kế hoạch thanh tra hằng năm.',
+      'Trách nhiệm của cơ quan thanh tra trong theo dõi, đôn đốc thực hiện kiến nghị.',
+    ],
+    tags: ['Pháp luật thanh tra', 'Quy trình chuẩn', 'Tra cứu'],
+    fileName: 'VBHN_LuatThanhTra_TraCuu.pdf',
+    fileSize: '3,2 MB',
+    fileType: 'PDF',
+    archivedBy: 'Thiếu tá Nguyễn Văn An',
+  },
+  {
+    id: 'LIB-04',
+    code: 'KH số 108/KH-X05-P1 (Mô phỏng)',
+    date: '15/01/2026',
+    year: '2026',
+    issuer: 'Thanh tra Bộ (Phòng 1)',
+    category: 'plans',
+    title: 'Kế hoạch mẫu điều phối công tác thanh tra toàn lực lượng năm 2026',
+    summary:
+      'Khung kế hoạch chuẩn do Phòng 1 xây dựng phục vụ rà soát đầu mối, phân công các Phòng nghiệp vụ 2, 3, 4 và tích hợp ma trận chống chồng chéo lịch kiểm tra.',
+    keyPoints: [
+      'Cấu trúc chuẩn 5 phần của Kế hoạch thanh tra năm.',
+      'Biểu phân bổ thời gian theo quý và cơ chế điều chỉnh đột xuất.',
+    ],
+    tags: ['Kế hoạch mẫu', 'Chống chồng chéo', 'Phòng 1'],
+    fileName: 'KH_108_MauDieuPhoiNam2026.docx',
+    fileSize: '485 KB',
+    fileType: 'DOCX',
+    archivedBy: 'Thượng tá Trần Minh Đức',
+  },
+  {
+    id: 'LIB-05',
+    code: 'BC số 300/BC-X05-P1 (Mô phỏng)',
+    date: '20/11/2026',
+    year: '2026',
+    issuer: 'Phòng 1 (Tổng hợp)',
+    category: 'plans',
+    title: 'Đề cương Báo cáo tổng hợp tuần / tháng / quý công tác Thanh tra CAND',
+    summary:
+      'Mẫu báo cáo chuẩn hóa số liệu đầu vào từ các Phòng nghiệp vụ và Thanh tra Công an địa phương, phục vụ tổng hợp nhanh và kiểm chứng nguồn.',
+    keyPoints: [
+      'Bảng chỉ tiêu thống kê số đoàn thanh tra, số đơn thư tiếp nhận và tỷ lệ giải quyết.',
+      'Phần kiến nghị điều hành và cảnh báo rủi ro nổi bật trong kỳ.',
+    ],
+    tags: ['Báo cáo mẫu', 'Tổng hợp tuần', 'Kiểm chứng số liệu'],
+    fileName: 'DeCuong_BaoCaoTongHop_P1.docx',
+    fileSize: '320 KB',
+    fileType: 'DOCX',
+    archivedBy: 'Đại úy Phạm Thu Hà (Mô phỏng)',
+  },
+  {
+    id: 'LIB-06',
+    code: 'BC số 240/BC-X05-P1 (Mô phỏng)',
+    date: '12/12/2025',
+    year: '2025',
+    issuer: 'Thanh tra Bộ (Phòng 1)',
+    category: 'plans',
+    title: 'Báo cáo tổng kết công tác thanh tra và đôn đốc hậu thanh tra năm 2025 (Bản mẫu tham khảo)',
+    summary:
+      'Tài liệu tham khảo cấu trúc tổng kết năm, cách trình bày số liệu thu hồi kiến nghị và đánh giá chất lượng kết luận theo định hướng cải cách hành chính.',
+    keyPoints: [
+      'Phương pháp trình bày biểu đồ so sánh tỷ lệ hoàn thành kết luận qua các năm.',
+      'Tổng hợp bài học kinh nghiệm trong công tác tham mưu tại Phòng 1.',
+    ],
+    tags: ['Tổng kết năm', 'Hậu thanh tra', 'Tham khảo'],
+    fileName: 'BC_240_TongKetNam2025_Mau.pdf',
+    fileSize: '1,8 MB',
+    fileType: 'PDF',
+    archivedBy: 'Thượng tá Trần Minh Đức',
+  },
+  {
+    id: 'LIB-07',
+    code: 'KH số 947/KH-BCA-X05',
+    date: '20/11/2026',
+    year: '2026',
+    issuer: 'Bộ Công an',
+    category: 'events',
+    title: 'Tổ chức Cuộc thi viết "Tìm hiểu 60 năm Ngày truyền thống của lực lượng Thanh tra CAND"',
+    summary:
+      'Phòng 1/X05 là đầu mối tiếp nhận bài dự thi cấp Bộ (trước ngày 30/01/2027), phối hợp tổ chức chấm thi và tổng kết trao giải kỷ niệm 60 năm (28/5/1967 - 28/5/2027).',
+    keyPoints: [
+      'Mốc thời gian phát động, thu nhận bài và tổ chức trao giải cấp Bộ.',
+      'Thể lệ, tiêu chí chấm điểm và mẫu phiếu đăng ký bài dự thi.',
+    ],
+    tags: ['60 năm Thanh tra CAND', 'Phòng 1/X05', 'Thi đua tuyên truyền'],
+    fileName: 'KH_947_CuocThi_60Nam_X05.pdf',
+    fileSize: '1,25 MB',
+    fileType: 'PDF',
+    archivedBy: 'Đại úy Phạm Thu Hà (Mô phỏng)',
+  },
+  {
+    id: 'LIB-08',
+    code: 'HS số 19/HN-X05-P1 (Mô phỏng)',
+    date: '14/07/2026',
+    year: '2026',
+    issuer: 'Thanh tra Bộ (Phòng 1)',
+    category: 'events',
+    title: 'Hồ sơ Hội nghị sơ kết công tác thanh tra 6 tháng đầu năm & Tập huấn nghiệp vụ số hóa',
+    summary:
+      'Lưu trữ trọn bộ chương trình hội nghị, bài phát biểu chỉ đạo mẫu, slide tập huấn kỹ năng phân tích dữ liệu rủi ro và danh sách điểm cầu trực tuyến.',
+    keyPoints: [
+      'Kịch bản điều hành hội nghị trực tuyến toàn lực lượng.',
+      'Tài liệu hướng dẫn sử dụng phân hệ Phòng 1 cho cán bộ tổng hợp.',
+    ],
+    tags: ['Hội nghị sơ kết', 'Tập huấn', 'Số hóa'],
+    fileName: 'HoSo_HoiNghi_SoKet_T7_2026.pdf',
+    fileSize: '2,6 MB',
+    fileType: 'PDF',
+    archivedBy: 'Đại úy Lê Hoàng Nam',
+  },
+  {
+    id: 'LIB-09',
+    code: 'QĐ số 88/QĐ-X05-TĐ (Mô phỏng)',
+    date: '10/11/2024',
+    year: '2024',
+    issuer: 'Hội đồng Thi đua X05',
+    category: 'events',
+    title: 'Quy chế xét tặng danh hiệu thi đua và khen thưởng đột xuất trong lực lượng Thanh tra',
+    summary:
+      'Quy định thang điểm thi đua, hồ sơ đề nghị khen thưởng tập thể/cá nhân có thành tích xuất sắc trong công tác thanh tra, tiếp công dân và tham mưu tổng hợp.',
+    keyPoints: [
+      'Tiêu chí chấm điểm thi đua khối các Phòng nghiệp vụ.',
+      'Mẫu tờ trình và biên bản họp xét thi đua cuối năm.',
+    ],
+    tags: ['Thi đua khen thưởng', 'Quy chế nội bộ', '2024'],
+    fileName: 'QD_88_QuyChe_ThiDua_2024.pdf',
+    fileSize: '640 KB',
+    fileType: 'PDF',
+    archivedBy: 'Trung tá Vũ Đức Thành (Mô phỏng)',
+  },
+  {
+    id: 'LIB-10',
+    code: 'BM-P1-01 (Mô phỏng)',
+    date: '02/02/2026',
+    year: '2026',
+    issuer: 'Phòng 1 (Tổng hợp)',
+    category: 'forms',
+    title: 'Biểu mẫu Sổ theo dõi trực ban chỉ huy và bàn giao ca trực Phòng 1',
+    summary:
+      'Biểu mẫu điện tử chuẩn ghi nhận Lãnh đạo trực chỉ huy, Cán bộ trực ban, đầu mối liên lạc nội bộ và nội dung bàn giao ca trực hàng ngày.',
+    keyPoints: [
+      'Thống nhất trường thông tin bắt buộc khi giao/nhận ca trực 24/24h.',
+      'Tích hợp mã tham chiếu văn bản hỏa tốc phát sinh trong ca.',
+    ],
+    tags: ['Biểu mẫu', 'Trực ban', 'Bàn giao ca'],
+    fileName: 'BM_P1_01_SoTrucBan_DienTu.xlsx',
+    fileSize: '115 KB',
+    fileType: 'XLSX',
+    archivedBy: 'Thiếu tá Nguyễn Văn An',
+  },
+  {
+    id: 'LIB-11',
+    code: 'BM-P1-02 (Mô phỏng)',
+    date: '18/03/2026',
+    year: '2026',
+    issuer: 'Phòng 1 (Tổng hợp)',
+    category: 'forms',
+    title: 'Phiếu theo dõi đôn đốc thực hiện Kết luận thanh tra & Xác minh minh chứng',
+    summary:
+      'Mẫu phiếu dùng khi kiểm tra tiến độ khắc phục kiến nghị quá hạn/sắp đến hạn và đối chiếu hồ sơ chứng từ của đơn vị được thanh tra.',
+    keyPoints: [
+      'Ghi rõ mốc đôn đốc lần 1, lần 2 và tỷ lệ % khắc phục thực tế.',
+      'Có phần xác nhận của Lãnh đạo Phòng 1 trước khi đóng hồ sơ.',
+    ],
+    tags: ['Biểu mẫu', 'Đôn đốc kết luận', 'Minh chứng'],
+    fileName: 'BM_P1_02_PhieuDonDoc_KLTT.docx',
+    fileSize: '180 KB',
+    fileType: 'DOCX',
+    archivedBy: 'Thiếu tá Nguyễn Văn An',
+  },
+  {
+    id: 'LIB-12',
+    code: 'BM-P1-03 (Mô phỏng)',
+    date: '05/09/2025',
+    year: '2025',
+    issuer: 'Phòng 1 (Tổng hợp)',
+    category: 'forms',
+    title: 'Mẫu Phiếu trình ký phát hành văn bản & Rà soát chồng chéo kế hoạch đoàn thanh tra',
+    summary:
+      'Biểu mẫu kiểm soát nội bộ khi Phòng 1 trình Lãnh đạo phê duyệt kế hoạch thanh tra mới hoặc phát hành công văn điều phối liên phòng.',
+    keyPoints: [
+      'Checklist kiểm tra trùng lặp địa bàn/thời gian trước khi trình ký.',
+      'Mục ghi ý kiến thẩm định của cán bộ tham mưu và Lãnh đạo phòng.',
+    ],
+    tags: ['Biểu mẫu', 'Phiếu trình', 'Chống chồng chéo'],
+    fileName: 'BM_P1_03_PhieuTrinh_ChongTrung.docx',
+    fileSize: '165 KB',
+    fileType: 'DOCX',
+    archivedBy: 'Thượng tá Hoàng Văn Hải (Mô phỏng)',
   },
 ];
