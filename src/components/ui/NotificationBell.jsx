@@ -90,7 +90,7 @@ export default function NotificationBell({ onNavigate }) {
         <div
           role="dialog"
           aria-label="Trung tâm thông báo"
-          className="absolute right-0 mt-2.5 w-[min(360px,calc(100vw-1.5rem))] rounded-2xl bg-surface shadow-[0_22px_52px_-10px_rgba(8,18,16,0.24),0_6px_16px_-4px_rgba(8,18,16,0.08)] ring-1 ring-ink/[0.08] z-40 overflow-hidden animate-popover"
+          className="fixed inset-x-3 top-[66px] sm:inset-x-auto sm:left-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2.5 sm:w-[360px] rounded-2xl bg-surface shadow-[0_22px_52px_-10px_rgba(8,18,16,0.24),0_6px_16px_-4px_rgba(8,18,16,0.08)] ring-1 ring-ink/[0.08] z-40 overflow-hidden animate-popover"
         >
           <div className="px-4 py-3 border-b border-line-subtle bg-surface-subtle flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -111,7 +111,7 @@ export default function NotificationBell({ onNavigate }) {
             )}
           </div>
 
-          <div className="max-h-[380px] overflow-y-auto divide-y divide-line-subtle">
+          <div className="max-h-[min(380px,calc(100dvh-9.5rem))] overflow-y-auto divide-y divide-line-subtle">
             {notifications.length === 0 ? (
               <div className="px-4 py-10 text-center text-xs text-ink-muted">
                 Không có cảnh báo nào cần xử lý ngay.

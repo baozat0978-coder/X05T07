@@ -513,7 +513,7 @@ function AppShell() {
               {userMenuOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2.5 w-[min(320px,calc(100vw-1.5rem))] max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-2xl bg-surface shadow-[0_22px_52px_-10px_rgba(4,26,13,0.34),0_6px_16px_-4px_rgba(4,26,13,0.16)] border border-line z-40 animate-popover"
+                  className="fixed right-3 top-[66px] w-[min(320px,calc(100vw-1.5rem))] sm:top-auto sm:absolute sm:right-0 sm:mt-2.5 sm:w-[320px] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl bg-surface shadow-[0_22px_52px_-10px_rgba(4,26,13,0.34),0_6px_16px_-4px_rgba(4,26,13,0.16)] border border-line z-40 animate-popover"
                 >
                   {/* Top Dark Executive Credential Header */}
                   <div className="command-surface p-4 relative overflow-hidden">
